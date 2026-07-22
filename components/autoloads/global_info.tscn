@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bedt74faia82"]
+
+[ext_resource type="Script" uid="uid://dsblg5xbxn2jb" path="res://scripts/autoloads/global_info.gd" id="1_vwb4h"]
+
+[node name="GlobalInfo" type="Node"]
+script = ExtResource("1_vwb4h")
+metadata/_custom_type_script = "uid://dsblg5xbxn2jb"

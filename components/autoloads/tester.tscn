@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3 uid="uid://d2vwe3d3gghpw"]
+
+[ext_resource type="Script" uid="uid://cssywt13r6vv6" path="res://scripts/autoloads/tester.gd" id="1_xr2p0"]
+[ext_resource type="FontFile" uid="uid://c7v354d74787s" path="res://graphics/fonts/m5x7.ttf" id="2_1462w"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1462w"]
+content_margin_left = 1.0
+content_margin_top = 1.0
+content_margin_right = 1.0
+content_margin_bottom = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_1462w"]
+font = ExtResource("2_1462w")
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Tester" type="Control" node_paths=PackedStringArray("_debugging_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_xr2p0")
+_debugging_label = NodePath("Label")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1462w")
+text = "12Aa"
+label_settings = SubResource("LabelSettings_1462w")
+autowrap_mode = 3

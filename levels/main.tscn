@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://c27l6a0qfqg42"]
+
+[ext_resource type="Script" uid="uid://bcw2n07mihuww" path="res://scripts/initializer.gd" id="1_wdj6m"]
+[ext_resource type="PackedScene" uid="uid://dw1iqc7i8spxo" path="res://components/autoloads/context.tscn" id="2_l8qe7"]
+[ext_resource type="PackedScene" uid="uid://dyviulr1ch25r" path="res://levels/world.tscn" id="3_l8qe7"]
+
+[node name="main" type="Node" node_paths=PackedStringArray("context")]
+script = ExtResource("1_wdj6m")
+context = NodePath("Context")
+
+[node name="Context" parent="." instance=ExtResource("2_l8qe7")]
+
+[node name="World2D" type="Node2D" parent="."]
+
+[node name="world" parent="World2D" instance=ExtResource("3_l8qe7")]
+
+[node name="UserInterface" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4

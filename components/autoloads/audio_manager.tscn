@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://caq8pqui1q838"]
+
+[ext_resource type="Script" uid="uid://c2dqbhhtjjedi" path="res://scripts/autoloads/audio_manager.gd" id="1_t5c0x"]
+[ext_resource type="Script" uid="uid://c0nml1p0266xg" path="res://scripts/systems/audio/sound.gd" id="2_63cro"]
+[ext_resource type="Script" uid="uid://dc3lwgk3c6ohk" path="res://scripts/systems/audio/music.gd" id="3_lgrp4"]
+
+[node name="AudioManager" type="Node2D"]
+script = ExtResource("1_t5c0x")
+
+[node name="SFX" type="Node" parent="."]
+
+[node name="SampleSound" type="Node" parent="SFX"]
+script = ExtResource("2_63cro")
+
+[node name="Music" type="Node" parent="."]
+script = ExtResource("3_lgrp4")
+metadata/_custom_type_script = "uid://dc3lwgk3c6ohk"

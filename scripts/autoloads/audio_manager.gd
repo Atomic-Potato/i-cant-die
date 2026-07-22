@@ -1,0 +1,136 @@
+class_name AudioManager extends Node
+
+# export your SFX files here
+@export_category('Sample category')
+@export var sample_sound: Sound
+
+## Returns a sound token to be passed for stop_sound if sound is loopable, otherwise null
+func play_sound(s: Sound, 
+pitch_override: float = -1, parent: Node2D = null, 
+volume_override: float = -100)-> SoundToken:
+	if not s or (s.volume_db == -80 and volume_override <= -80): return
+	if s.delay_till_next_play_ms > 0:
+		var ticks: int = Time.get_ticks_msec()
+		if  ticks - s.last_play_time_ms < s.delay_till_next_play_ms:
+			return
+		else: s.last_play_time_ms = ticks 
+	var player: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
+	s.player_instances.append(player)
+	if parent: parent.add_child(player)
+	else: add_child(player)
+	
+	var randomizer: AudioStreamRandomizer = AudioStreamRandomizer.new()
+	randomizer.random_pitch = s.random_pitch
+	randomizer.random_volume_offset_db = s.random_volume_offset_db
+	for stream: AudioStream in s.streams:
+		randomizer.add_stream(0, stream)
+	
+	player.stream = randomizer
+	player.volume_db = s.volume_db if volume_override <= -100 else volume_override
+	player.pitch_scale = s.pitch_scale if pitch_override <= -1 else pitch_override
+	player.max_distance = s.max_distance
+	player.bus = str(s.Bus.find_key(s.bus))
+	player.play()
+	
+	## Return a token to be stopped later if the sound loops
+	if s.is_looped: 
+		var token: SoundToken = SoundToken.new(s, player)
+		#if s.fade_in: fade_in(token)
+		return token
+	
+	## else free when finished
+	await player.finished
+	player.queue_free()
+	s.player_instances.remove_at(s.player_instances.find(player))
+	return null 
+
+func stop_sound(token: SoundToken)-> void:
+	if not token: 
+		push_warning('Cannot stop null token')
+		return
+	if not token.stream_player: return
+	token.stream_player.stop()
+	token.sound.player_instances.remove_at(
+		token.sound.player_instances.find(token.stream_player))
+	token.stream_player.queue_free()
+
+func mute_sound(token: SoundToken)-> void:
+	if not token: 
+		push_warning('Cannot mute null token')
+		return
+	token.fade_cancel_token.is_canceled = true
+	token.stream_player.volume_db = -80
+
+func fade_in(token: SoundToken)-> void:
+	if token.fade_cancel_token: token.fade_cancel_token.is_canceled = true
+	token.fade_cancel_token = Funky.CancellationToken.new()
+	fade_in_helper(token, token.fade_cancel_token)
+
+func fade_in_helper(token: SoundToken, cancel_token: Funky.CancellationToken)-> void:
+	if not token.stream_player.playing: token.stream_player.play()
+	var t: float = 0
+	var last_frame_time: int = Time.get_ticks_msec() * 0.001
+	var initial_volume: float = token.stream_player.volume_db
+	var initial_pitch: float = token.stream_player.pitch_scale
+	while t < 1:
+		if cancel_token.is_canceled: return
+		t += token.sound.fade_in_rate * (Time.get_ticks_msec() * 0.001 - last_frame_time)
+		t = clamp(t, 0, 1)
+		last_frame_time = Time.get_ticks_msec() * 0.001
+		token.stream_player.volume_db = lerpf(initial_volume, token.sound.volume_db, t)
+		token.stream_player.pitch_scale = lerpf(initial_pitch, token.sound.pitch_max, t)
+		#print('IN: ', int(token.stream_player.volume_db), ' T: ', t)
+		await get_tree().process_frame
+	cancel_token.is_job_done = true
+
+func fade_out(token: SoundToken)-> void:
+	if token.fade_cancel_token: token.fade_cancel_token.is_canceled = true
+	token.fade_cancel_token = Funky.CancellationToken.new()
+	fade_out_helper(token, token.fade_cancel_token)
+
+func fade_out_helper(token: SoundToken, cancel_token: Funky.CancellationToken)-> void:
+	if not token.stream_player.playing: token.stream_player.play()
+	var t: float = 0
+	var last_frame_time: int = Time.get_ticks_msec() * 0.001
+	var initial_volume: float = token.stream_player.volume_db
+	var initial_pitch: float = token.stream_player.pitch_scale
+	while t < 1:
+		if cancel_token.is_canceled: return
+		t += token.sound.fade_out_rate * (Time.get_ticks_msec() * 0.001 - last_frame_time)
+		t = clamp(t, 0, 1)
+		last_frame_time = Time.get_ticks_msec() * 0.001
+		token.stream_player.volume_db = lerpf(initial_volume, -80, t)
+		token.stream_player.pitch_scale = lerpf(initial_pitch, token.sound.pitch_min, t)
+		#print('OUT: ', int(token.stream_player.volume_db), ' T: ', t)
+		await get_tree().process_frame
+	cancel_token.is_job_done = true
+
+class SoundToken:
+	var sound: Sound
+	var stream_player: AudioStreamPlayer2D
+	var fade_cancel_token: Funky.CancellationToken = Funky.CancellationToken.new()
+	
+	func _init(sound: Sound, player: AudioStreamPlayer2D):
+		self.sound = sound
+		stream_player = player
+
+
+func _ready():
+	# Connect your sounds to events here
+	pass
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#
