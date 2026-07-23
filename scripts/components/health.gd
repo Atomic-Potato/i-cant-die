@@ -11,6 +11,9 @@ class_name Health extends Node
 signal signal_time_changed
 signal signal_time_depleted
 
-func modify(amount: float)-> void:
+## returns the difference from the last time 
+func modify(amount: float)-> float:
+	var prev_time: float = time
 	time += amount
 	#print("Modified health of: " + name + " " + str(amount))
+	return prev_time - time

@@ -41,8 +41,9 @@ speed = 50.0
 character_body = NodePath("../..")
 metadata/_custom_type_script = "uid://dw80ftrcbp75l"
 
-[node name="Damage" type="Node" parent="Components" node_paths=PackedStringArray("area")]
+[node name="Damage" type="Node" parent="Components" node_paths=PackedStringArray("health", "area")]
 script = ExtResource("4_nnecg")
+health = NodePath("../Health")
 area = NodePath("../../Area2D")
 metadata/_custom_type_script = "uid://h7ribiwapdge"
 
