@@ -10,12 +10,3 @@ position = Vector2(128, 128)
 
 [node name="EnemyPawn" parent="." instance=ExtResource("2_tsgde")]
 position = Vector2(314, 130)
-
-[node name="EnemyPawn2" parent="." instance=ExtResource("2_tsgde")]
-position = Vector2(-59, 126)
-
-[node name="EnemyPawn3" parent="." instance=ExtResource("2_tsgde")]
-position = Vector2(134, 316)
-
-[node name="EnemyPawn4" parent="." instance=ExtResource("2_tsgde")]
-position = Vector2(113, -41)

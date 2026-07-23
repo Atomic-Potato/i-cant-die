@@ -1,17 +1,20 @@
-[gd_scene load_steps=5 format=3 uid="uid://dx7vjoqyfg3sy"]
+[gd_scene load_steps=6 format=3 uid="uid://dx7vjoqyfg3sy"]
 
 [ext_resource type="Texture2D" uid="uid://dbm0x8yjohy2w" path="res://graphics/player/player.png" id="1_4w2h4"]
 [ext_resource type="Script" uid="uid://c13kjhnu6hhu6" path="res://scripts/entities/player.gd" id="1_omgnn"]
 [ext_resource type="Script" uid="uid://dw80ftrcbp75l" path="res://scripts/components/move.gd" id="2_yrs2i"]
+[ext_resource type="Script" uid="uid://bbneqxo5ptna7" path="res://scripts/components/health.gd" id="4_k87f5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yrs2i"]
 radius = 14.0357
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("move")]
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("move", "sprite", "health")]
 collision_mask = 0
 motion_mode = 1
 script = ExtResource("1_omgnn")
 move = NodePath("Components/Move")
+sprite = NodePath("Sprite2D")
+health = NodePath("Components/Health")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_4w2h4")
@@ -28,3 +31,7 @@ editor_draw_limits = true
 script = ExtResource("2_yrs2i")
 character_body = NodePath("../..")
 metadata/_custom_type_script = "uid://dw80ftrcbp75l"
+
+[node name="Health" type="Node" parent="Components"]
+script = ExtResource("4_k87f5")
+metadata/_custom_type_script = "uid://bbneqxo5ptna7"

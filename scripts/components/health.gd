@@ -6,5 +6,11 @@ class_name Health extends Node
 		var old_time: float = time
 		time = clampf(v, 0, max_time)
 		if time != old_time: signal_time_changed.emit()
+		if time < 0.1: signal_time_depleted.emit() 
 
 signal signal_time_changed
+signal signal_time_depleted
+
+func modify(amount: float)-> void:
+	time += amount
+	#print("Modified health of: " + name + " " + str(amount))
