@@ -2,7 +2,13 @@ class_name Player extends Entity
 
 @export var move: Move
 
+func _ready():
+	health.signal_time_changed.connect(func():
+		Events.player.time_changed.emit(health.time)
+	)
+
 func _process(delta):
+	health.time -= delta
 	_process_movement()
 	_process_position()
 

@@ -1,17 +1,31 @@
-[gd_scene load_steps=5 format=3 uid="uid://c5uis0m4nd48i"]
+[gd_scene load_steps=7 format=3 uid="uid://c5uis0m4nd48i"]
 
 [ext_resource type="Script" uid="uid://dm2c2ka25hro" path="res://scripts/entities/enemies/enemy_pawn.gd" id="1_3a6d2"]
 [ext_resource type="Texture2D" uid="uid://t0cs2crfu7dt" path="res://graphics/enemies/pawn/enemy_pawn.png" id="1_cyxay"]
 [ext_resource type="Script" uid="uid://dw80ftrcbp75l" path="res://scripts/components/move.gd" id="3_gt47n"]
+[ext_resource type="FontFile" uid="uid://e3jvg0ihgniu" path="res://graphics/fonts/Tiny5-Regular.ttf" id="4_gt47n"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ltuvo"]
+radius = 4.12311
 
-[node name="EnemyPawn" type="CharacterBody2D" node_paths=PackedStringArray("move")]
+[sub_resource type="CircleShape2D" id="CircleShape2D_gt47n"]
+radius = 9.0
+
+[node name="EnemyPawn" type="CharacterBody2D" node_paths=PackedStringArray("move", "label_time")]
+collision_layer = 16
+collision_mask = 16
 script = ExtResource("1_3a6d2")
 move = NodePath("Components/Move")
+label_time = NodePath("Time")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_ltuvo")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_gt47n")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_cyxay")
@@ -23,3 +37,14 @@ script = ExtResource("3_gt47n")
 speed = 50.0
 character_body = NodePath("../..")
 metadata/_custom_type_script = "uid://dw80ftrcbp75l"
+
+[node name="Time" type="Label" parent="."]
+offset_left = -5.0
+offset_top = -18.0
+offset_right = 5.0
+offset_bottom = -9.0
+theme_override_fonts/font = ExtResource("4_gt47n")
+theme_override_font_sizes/font_size = 8
+text = "0.0"
+horizontal_alignment = 1
+vertical_alignment = 1

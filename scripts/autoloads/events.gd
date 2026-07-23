@@ -4,4 +4,6 @@ extends Node
 var player: PlayerEvents = PlayerEvents.new()
 
 class PlayerEvents:
-	signal position_changed(position: Vector2) 
+	signal position_changed(position: Vector2)
+	signal time_changed(time: float)
+	signal damage_changed(damage: float)
