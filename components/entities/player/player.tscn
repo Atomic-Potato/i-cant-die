@@ -34,4 +34,5 @@ metadata/_custom_type_script = "uid://dw80ftrcbp75l"
 
 [node name="Health" type="Node" parent="Components"]
 script = ExtResource("4_k87f5")
+my_name = "player"
 metadata/_custom_type_script = "uid://bbneqxo5ptna7"

@@ -1,5 +1,7 @@
 class_name Health extends Node
 
+@export var my_name: String = "Jeff"
+
 @export var max_time: float = 30
 @export var time: float = 10:
 	set(v): 
@@ -15,5 +17,5 @@ signal signal_time_depleted
 func modify(amount: float)-> float:
 	var prev_time: float = time
 	time += amount
-	#print("Modified health of: " + name + " " + str(amount))
+	#print("Modified health of: " + my_name + " " + str(amount))
 	return prev_time - time

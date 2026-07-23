@@ -47,6 +47,21 @@ func get_distance_from_target(current: float, target: float, range_start: float,
 		distance = remap(current, target, range_end, 1, 0)
 	return distance
 
+
+func shortest_distance_angle(start: Vector2, end: Vector2)-> float:
+	return acos(deg_to_rad(start.dot(end)))
+
+func shortest_distance_angle_lerp(start: Vector2, end: Vector2, t: float)-> Vector2:
+	var angle: float = acos(deg_to_rad(start.dot(end)))
+
+	# Interpolate between the two points using the angle
+	var interpolated_point: Vector2 = Vector2(
+		start[0] * cos((1 - t) * angle) + end[0] * cos(t * angle),
+		start[1] * sin((1 - t) * angle) + end[1] * sin(t * angle)
+	)
+
+	return interpolated_point
+
 func get_ticks_sec()-> float: return Time.get_ticks_msec() * 0.001
 
 ## Used to cancel coroutines
