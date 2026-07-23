@@ -1,2 +1,7 @@
 #class_name Events
 extends Node
+
+var player: PlayerEvents = PlayerEvents.new()
+
+class PlayerEvents:
+	signal position_changed(position: Vector2) 

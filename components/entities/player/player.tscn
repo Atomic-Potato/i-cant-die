@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://dx7vjoqyfg3sy"]
+
+[ext_resource type="Texture2D" uid="uid://dbm0x8yjohy2w" path="res://graphics/player/player.png" id="1_4w2h4"]
+[ext_resource type="Script" uid="uid://c13kjhnu6hhu6" path="res://scripts/entities/player.gd" id="1_omgnn"]
+[ext_resource type="Script" uid="uid://dw80ftrcbp75l" path="res://scripts/components/move.gd" id="2_yrs2i"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yrs2i"]
+radius = 14.0357
+
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("move")]
+motion_mode = 1
+script = ExtResource("1_omgnn")
+move = NodePath("Components/Move")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_4w2h4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_yrs2i")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+editor_draw_limits = true
+
+[node name="Components" type="Node" parent="."]
+
+[node name="Move" type="Node" parent="Components" node_paths=PackedStringArray("character_body")]
+script = ExtResource("2_yrs2i")
+character_body = NodePath("../..")
+metadata/_custom_type_script = "uid://dw80ftrcbp75l"

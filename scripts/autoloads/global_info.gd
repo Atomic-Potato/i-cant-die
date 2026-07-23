@@ -10,3 +10,11 @@ var _current_guid: int = -1
 func get_guid()-> int:
 	_current_guid += 1
 	return _current_guid
+
+## Returns axis input direction WITHOUT NORMALIZING
+func get_axis_input_direction()-> Vector2:
+	var direction: Vector2 = Vector2(
+		Input.get_axis("left", "right"),
+		Input.get_axis("up", "down")
+	)
+	return direction

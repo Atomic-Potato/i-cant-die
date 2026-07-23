@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://c5uis0m4nd48i"]
+
+[ext_resource type="Script" uid="uid://dm2c2ka25hro" path="res://scripts/entities/enemies/enemy_pawn.gd" id="1_3a6d2"]
+[ext_resource type="Texture2D" uid="uid://t0cs2crfu7dt" path="res://graphics/enemies/pawn/enemy_pawn.png" id="1_cyxay"]
+[ext_resource type="Script" uid="uid://dw80ftrcbp75l" path="res://scripts/components/move.gd" id="3_gt47n"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ltuvo"]
+
+[node name="EnemyPawn" type="CharacterBody2D" node_paths=PackedStringArray("move")]
+script = ExtResource("1_3a6d2")
+move = NodePath("Components/Move")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ltuvo")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_cyxay")
+
+[node name="Components" type="Node" parent="."]
+
+[node name="Move" type="Node" parent="Components" node_paths=PackedStringArray("character_body")]
+script = ExtResource("3_gt47n")
+speed = 50.0
+character_body = NodePath("../..")
+metadata/_custom_type_script = "uid://dw80ftrcbp75l"
