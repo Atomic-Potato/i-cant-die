@@ -16,7 +16,10 @@ var current_health: float = health_range.x:
 var spawned_entities: Array[Entity]
 var _spawning_token: Funky.CancellationToken
 
-func instantiate_entity(parent: Node, center_position: Vector2, ctxt: Context)-> void:
+var spawn_position: Vector2
+var spawn_rotation: float
+
+func instantiate_entity(parent: Node, ctxt: Context)-> void:
 	# freeing any deleted entities from the array
 	var alive_entities: Array[Entity]
 	for i in range(spawned_entities.size()):
@@ -28,18 +31,20 @@ func instantiate_entity(parent: Node, center_position: Vector2, ctxt: Context)->
 	var entity: Entity = entity_scene.instantiate()
 	entity.initialize(ctxt)
 	entity.health.time = current_health
-	entity.global_position = center_position + Vector2.from_angle(randf_range(-PI, PI)) * distance_from_spawn_node
+	# NOTE: the direction is intentionally biased to be in front of the player
+	var direction: Vector2 = Vector2.from_angle(spawn_rotation + randf_range(-PI/4, PI/4))
+	entity.global_position = spawn_position + direction * distance_from_spawn_node
 	spawned_entities.append(entity)
 	parent.add_child(entity)
 
-func start_spawning(parent: Node, scene_tree: SceneTree, center_node: Node2D, ctxt: Context)-> void:
+func start_spawning(parent: Node, scene_tree: SceneTree, ctxt: Context)-> void:
 	if _spawning_token: return
 	_spawning_token = Funky.CancellationToken.new()
-	spawn_loop(parent, scene_tree, center_node, ctxt)
+	spawn_loop(parent, scene_tree, ctxt)
 
-func spawn_loop(parent: Node, scene_tree: SceneTree, center_node: Node2D, ctxt: Context)-> void:
+func spawn_loop(parent: Node, scene_tree: SceneTree, ctxt: Context)-> void:
 	while(not _spawning_token.is_canceled):
-		instantiate_entity(parent, center_node.global_position, ctxt)
+		instantiate_entity(parent, ctxt)
 		var spawn_time: float = randf_range(current_spawn_time - .5, current_spawn_time + .5)
 		spawn_time = clamp(spawn_time, 0, current_spawn_time + .5)
 		await scene_tree.create_timer(spawn_time).timeout

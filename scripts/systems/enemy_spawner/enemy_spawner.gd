@@ -10,7 +10,9 @@ func initialize(context: Context = null):
 	for spawner: SpawnerProperties in spawners:
 		spawner.current_spawn_time = spawner.spawn_time_range.y
 		spawner.current_health = spawner.health_range.x
-		spawner.start_spawning(self, get_tree(), ctxt.global_info.main_player_entity, ctxt)
+		Events.player.position_changed.connect(func(p: Vector2): spawner.spawn_position = p)
+		Events.player.rotation_changed.connect(func(a: float): spawner.spawn_rotation = a)
+		spawner.start_spawning(self, get_tree(), ctxt)
 
 func _process(delta):
 	for spawner: SpawnerProperties in spawners:

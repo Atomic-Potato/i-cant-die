@@ -9,10 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://bvcv10mvvgn6w" path="res://components/entities/tails/pawn_tail.tscn" id="7_q2eht"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ltuvo"]
-radius = 4.12311
+radius = 12.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gt47n"]
-radius = 23.0
+radius = 14.0357
 
 [node name="EnemyPawn" type="CharacterBody2D" node_paths=PackedStringArray("move", "sprite", "label_time", "health")]
 collision_layer = 16
@@ -25,13 +25,6 @@ health = NodePath("Components/Health")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_ltuvo")
-
-[node name="AttackArea" type="Area2D" parent="."]
-collision_layer = 16
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
-position = Vector2(25, 0)
-shape = SubResource("CircleShape2D_gt47n")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_cyxay")
@@ -48,11 +41,18 @@ scale = Vector2(0.533013, 0.919071)
 position = Vector2(11.3301, 2.19071)
 scale = Vector2(0.533013, 0.919071)
 
+[node name="AttackArea" type="Area2D" parent="Sprite2D"]
+collision_layer = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/AttackArea"]
+position = Vector2(13, 1)
+shape = SubResource("CircleShape2D_gt47n")
+
 [node name="Components" type="Node" parent="."]
 
 [node name="Move" type="Node" parent="Components" node_paths=PackedStringArray("character_body")]
 script = ExtResource("3_gt47n")
-speed = 75.0
+speed = 50.0
 character_body = NodePath("../..")
 metadata/_custom_type_script = "uid://dw80ftrcbp75l"
 
@@ -77,6 +77,6 @@ vertical_alignment = 1
 script = ExtResource("7_16d4i")
 _initial_tails_count = 3
 _start_points_parent = NodePath("../Sprite2D")
-_area_of_attack = NodePath("../AttackArea")
+_area_of_attack = NodePath("../Sprite2D/AttackArea")
 health = NodePath("../Components/Health")
 tail_scene = ExtResource("7_q2eht")

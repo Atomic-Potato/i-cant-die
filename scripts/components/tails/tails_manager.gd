@@ -72,8 +72,9 @@ func _process(delta):
 	
 
 func _initialize_tails()-> void:
-	for marker: Marker2D in _start_points_parent.get_children():
-		_start_points.append(marker)
+	for marker in _start_points_parent.get_children():
+		if marker is Marker2D:
+			_start_points.append(marker)
 	
 	if not _start_points.is_empty(): _next_start_point += 1
 	else: push_error("No start point markers found!")

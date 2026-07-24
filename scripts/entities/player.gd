@@ -27,10 +27,10 @@ func _process(delta):
 	_process_position()
 	_process_rotation(delta)
 	
-	if Input.is_action_pressed("attack"):
-		tails_manager.is_active = true
-	else:
-		tails_manager.is_active = false
+	#if Input.is_action_pressed("attack"):
+		#tails_manager.is_active = true
+	#else:
+		#tails_manager.is_active = false
 		
 	
 func _process_movement():
@@ -38,11 +38,13 @@ func _process_movement():
 
 var _previous_position: Vector2
 func _process_position()-> void:
-	Events.player.position_changed.emit(move.character_body.position)
+	Events.player.position_changed.emit(move.character_body.global_position)
 
 func _process_rotation(delta: float)-> void:
 	sprite.rotation = ctxt.funky.lerp_angle(
 		sprite.rotation, sprite.global_position, sprite.global_position + move.direction, rotation_speed, delta)
+	Events.player.rotation_changed.emit(sprite.global_rotation)
+		
 
 func _commit_unalive()-> void:
 	is_alive = false
