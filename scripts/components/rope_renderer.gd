@@ -12,6 +12,7 @@ class VerletNode:
 @export var _nodes_count: int = 20
 @export var _distance_between_nodes: float = 4
 @export var _gravit_scale: float = 0 # 9.8 by default
+@export var _air_friction: float = .25
 @export_range(1, 100) var _rope_stiffness: int = 1
 @export_category('Componenets')
 @export var _line_renderer: Line2D
@@ -65,8 +66,9 @@ func _update_nodes_positions(delta: float) -> void:
 	for i in range(0, _nodes.size()):
 		var current := _nodes[i].pos
 		var velocity := (current - _nodes[i].pos_prev) * 0.999
+		var friction: Vector2 = -velocity.normalized() * _air_friction
 
-		_nodes[i].pos = current + velocity + gravity * delta * delta
+		_nodes[i].pos = current + velocity + friction + gravity * delta * delta
 		_nodes[i].pos_prev = current
 
 func _fix_nodes_positions()-> void:

@@ -34,7 +34,7 @@ func _process_rotation(delta: float)-> void:
 
 func _commit_unalive()-> void:
 	is_alive = false
-	sprite.hide()
+	hide()
 	await get_tree().create_timer(.1).timeout
 	queue_free()
 
