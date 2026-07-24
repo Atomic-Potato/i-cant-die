@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dx7vjoqyfg3sy"]
+[gd_scene load_steps=12 format=3 uid="uid://dx7vjoqyfg3sy"]
 
 [ext_resource type="Texture2D" uid="uid://dbm0x8yjohy2w" path="res://graphics/player/player.png" id="1_4w2h4"]
 [ext_resource type="Script" uid="uid://c13kjhnu6hhu6" path="res://scripts/entities/player.gd" id="1_omgnn"]
@@ -13,11 +13,72 @@ radius = 14.0357
 [sub_resource type="CircleShape2D" id="CircleShape2D_wdtix"]
 radius = 128.004
 
-[node name="Player" type="Node2D" node_paths=PackedStringArray("move", "tails_manager", "sprite", "health")]
+[sub_resource type="Animation" id="Animation_2573b"]
+resource_name = "damaged"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0333333, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../TailsManager:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0333333, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_8adti"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../TailsManager:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8adti"]
+_data = {
+&"RESET": SubResource("Animation_8adti"),
+&"damaged": SubResource("Animation_2573b")
+}
+
+[node name="Player" type="Node2D" node_paths=PackedStringArray("move", "tails_manager", "sprite", "animator", "health")]
 script = ExtResource("1_omgnn")
 move = NodePath("CharacterBody2D/Components/Move")
 tails_manager = NodePath("TailsManager")
 sprite = NodePath("CharacterBody2D/Sprite2D")
+animator = NodePath("AnimationPlayer")
 health = NodePath("CharacterBody2D/Components/Health")
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="."]
@@ -70,3 +131,9 @@ _area_of_attack = NodePath("../CharacterBody2D/AttackArea")
 health = NodePath("../CharacterBody2D/Components/Health")
 tail_scene = ExtResource("6_2573b")
 metadata/_custom_type_script = "uid://drht6u0hjn74e"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../CharacterBody2D")
+libraries = {
+&"": SubResource("AnimationLibrary_8adti")
+}

@@ -1,11 +1,14 @@
 class_name Player extends Entity
 
+const ANIM_DAMAGED: StringName = "damaged"
+
 @export var rotation_speed: float = 10
 @export_category("Logic")
 @export var move: Move
 @export var tails_manager: TailsManager
 @export_category("Components")
 @export var sprite: Sprite2D
+@export var animator: AnimationPlayer
 
 func initialize(context: Context = null):
 	super.initialize(context)
@@ -19,6 +22,9 @@ func _ready():
 	
 	health.signal_time_depleted.connect(_commit_unalive)
 	is_alive_changed.connect(func(): Events.player.is_alive_changed.emit(is_alive))
+	
+	# animations
+	health.signal_damaged.connect(func(): animator.play(ANIM_DAMAGED))
 
 func _process(delta):
 	if not is_alive: return
