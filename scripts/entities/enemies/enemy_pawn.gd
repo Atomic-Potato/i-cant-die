@@ -44,8 +44,11 @@ func _commit_unalive()-> void:
 	await get_tree().create_timer(.1).timeout
 	queue_free()
 
+func get_body_global_position()-> Vector2:
+	return move.character_body.global_position
 
-
+func get_body_node()-> Node2D:
+	return move.character_body
 
 
 #

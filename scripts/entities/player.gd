@@ -38,7 +38,7 @@ func _process_movement():
 
 var _previous_position: Vector2
 func _process_position()-> void:
-	Events.player.position_changed.emit(move.character_body.global_position)
+	Events.player.position_changed.emit(get_body_global_position())
 
 func _process_rotation(delta: float)-> void:
 	sprite.rotation = ctxt.funky.lerp_angle(
@@ -49,3 +49,9 @@ func _process_rotation(delta: float)-> void:
 func _commit_unalive()-> void:
 	is_alive = false
 	hide()
+
+func get_body_global_position()-> Vector2:
+	return move.character_body.global_position
+
+func get_body_node()-> Node2D:
+	return move.character_body

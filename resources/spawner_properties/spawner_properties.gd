@@ -36,7 +36,7 @@ func instantiate_entity(parent: Node, ctxt: Context)-> void:
 	# NOTE: the direction is intentionally biased to be in front of the player
 	var direction: Vector2 = Vector2.from_angle(
 		spawn_rotation + randf_range(-deg_to_rad(spawn_angle_range), deg_to_rad(spawn_angle_range)))
-	entity.global_position = spawn_position + direction * distance_from_spawn_node
+	entity.get_body_node().global_position = spawn_position + direction * distance_from_spawn_node
 	spawned_entities.append(entity)
 	parent.add_child(entity)
 

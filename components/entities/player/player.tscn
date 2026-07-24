@@ -13,50 +13,50 @@ radius = 14.0357
 [sub_resource type="CircleShape2D" id="CircleShape2D_wdtix"]
 radius = 128.004
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("move", "tails_manager", "sprite", "health")]
-collision_mask = 0
-motion_mode = 1
+[node name="Player" type="Node2D" node_paths=PackedStringArray("move", "tails_manager", "sprite", "health")]
 script = ExtResource("1_omgnn")
-move = NodePath("Components/Move")
+move = NodePath("CharacterBody2D/Components/Move")
 tails_manager = NodePath("TailsManager")
-sprite = NodePath("Sprite2D")
-health = NodePath("Components/Health")
+sprite = NodePath("CharacterBody2D/Sprite2D")
+health = NodePath("CharacterBody2D/Components/Health")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+motion_mode = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
 texture = ExtResource("1_4w2h4")
 
-[node name="Marker2D" type="Marker2D" parent="Sprite2D"]
+[node name="Marker2D" type="Marker2D" parent="CharacterBody2D/Sprite2D"]
 position = Vector2(-5, -2.18557e-07)
 
-[node name="Marker2D2" type="Marker2D" parent="Sprite2D"]
+[node name="Marker2D2" type="Marker2D" parent="CharacterBody2D/Sprite2D"]
 position = Vector2(-6, -11)
 
-[node name="Marker2D3" type="Marker2D" parent="Sprite2D"]
+[node name="Marker2D3" type="Marker2D" parent="CharacterBody2D/Sprite2D"]
 position = Vector2(-6, 10)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
 shape = SubResource("CircleShape2D_yrs2i")
 
-[node name="AttackArea" type="Area2D" parent="."]
-collision_layer = 0
+[node name="AttackArea" type="Area2D" parent="CharacterBody2D"]
 collision_mask = 16
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/AttackArea"]
 shape = SubResource("CircleShape2D_wdtix")
 debug_color = Color(1, 0, 0.117647, 0.203922)
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
 editor_draw_limits = true
 
-[node name="Components" type="Node" parent="."]
+[node name="Components" type="Node" parent="CharacterBody2D"]
 
-[node name="Move" type="Node" parent="Components" node_paths=PackedStringArray("character_body")]
+[node name="Move" type="Node" parent="CharacterBody2D/Components" node_paths=PackedStringArray("character_body")]
 script = ExtResource("2_yrs2i")
 character_body = NodePath("../..")
 metadata/_custom_type_script = "uid://dw80ftrcbp75l"
 
-[node name="Health" type="Node" parent="Components"]
+[node name="Health" type="Node" parent="CharacterBody2D/Components"]
 script = ExtResource("4_k87f5")
 my_name = "player"
 max_time = 10.0
@@ -65,8 +65,8 @@ metadata/_custom_type_script = "uid://bbneqxo5ptna7"
 [node name="TailsManager" type="Node2D" parent="." node_paths=PackedStringArray("_start_points_parent", "_area_of_attack", "health")]
 script = ExtResource("5_wdtix")
 _initial_tails_count = 3
-_start_points_parent = NodePath("../Sprite2D")
-_area_of_attack = NodePath("../AttackArea")
-health = NodePath("../Components/Health")
+_start_points_parent = NodePath("../CharacterBody2D/Sprite2D")
+_area_of_attack = NodePath("../CharacterBody2D/AttackArea")
+health = NodePath("../CharacterBody2D/Components/Health")
 tail_scene = ExtResource("6_2573b")
 metadata/_custom_type_script = "uid://drht6u0hjn74e"

@@ -17,6 +17,7 @@ func initialize(context: Context = null):
 func _process(delta):
 	if not area.monitoring: return
 	for body: Node2D in area.get_overlapping_bodies():
+		body = body.get_parent()
 		if body is Entity:
 			_attack(body)
 			break

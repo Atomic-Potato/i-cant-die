@@ -94,7 +94,7 @@ func get_end_point_position()-> Vector2:
 	if _nodes.is_empty(): 
 		push_warning('Rope renderer is empty')
 		return Vector2.ZERO
-	return _nodes[_nodes.size()-1].pos
+	return to_global(_nodes[_nodes.size()-1].pos)
 
 func get_end_point_direction()-> Vector2:
 	if _nodes.size() < 2: 

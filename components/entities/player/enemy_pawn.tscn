@@ -14,51 +14,12 @@ radius = 12.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_gt47n"]
 radius = 14.0357
 
-[sub_resource type="Animation" id="Animation_q2eht"]
-resource_name = "damaged"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Time:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("TailsManager:modulate")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
-}
-
 [sub_resource type="Animation" id="Animation_16d4i"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/path = NodePath("CharacterBody2D/Sprite2D:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -70,7 +31,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Time:modulate")
+tracks/1/path = NodePath("CharacterBody2D/Time:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -90,6 +51,45 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_q2eht"]
+resource_name = "damaged"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterBody2D/Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterBody2D/Time:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TailsManager:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_r3mtv"]
@@ -98,58 +98,59 @@ _data = {
 &"damaged": SubResource("Animation_q2eht")
 }
 
-[node name="EnemyPawn" type="CharacterBody2D" node_paths=PackedStringArray("move", "sprite", "label_time", "animator", "health")]
+[node name="EnemyPawn" type="Node2D" node_paths=PackedStringArray("move", "sprite", "label_time", "animator", "health")]
+script = ExtResource("1_3a6d2")
+move = NodePath("CharacterBody2D/Components/Move")
+sprite = NodePath("CharacterBody2D/Sprite2D")
+label_time = NodePath("CharacterBody2D/Time")
+animator = NodePath("AnimationPlayer")
+health = NodePath("CharacterBody2D/Components/Health")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
 collision_layer = 16
 collision_mask = 16
-script = ExtResource("1_3a6d2")
-move = NodePath("Components/Move")
-sprite = NodePath("Sprite2D")
-label_time = NodePath("Time")
-animator = NodePath("AnimationPlayer")
-health = NodePath("Components/Health")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-visible = false
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
 shape = SubResource("CircleShape2D_ltuvo")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
 texture = ExtResource("1_cyxay")
 
-[node name="Tail Start" type="Marker2D" parent="Sprite2D"]
+[node name="Tail Start" type="Marker2D" parent="CharacterBody2D/Sprite2D"]
 position = Vector2(9.33013, 0.19071)
 scale = Vector2(0.533013, 0.919071)
 
-[node name="Tail Start2" type="Marker2D" parent="Sprite2D"]
+[node name="Tail Start2" type="Marker2D" parent="CharacterBody2D/Sprite2D"]
 position = Vector2(11.3301, -2.80929)
 scale = Vector2(0.533013, 0.919071)
 
-[node name="Tail Start3" type="Marker2D" parent="Sprite2D"]
+[node name="Tail Start3" type="Marker2D" parent="CharacterBody2D/Sprite2D"]
 position = Vector2(11.3301, 2.19071)
 scale = Vector2(0.533013, 0.919071)
 
-[node name="AttackArea" type="Area2D" parent="Sprite2D"]
-collision_layer = 16
+[node name="AttackArea" type="Area2D" parent="CharacterBody2D/Sprite2D"]
+collision_layer = 0
+monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/AttackArea"]
-visible = false
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Sprite2D/AttackArea"]
 position = Vector2(13, 1)
 shape = SubResource("CircleShape2D_gt47n")
 
-[node name="Components" type="Node" parent="."]
+[node name="Components" type="Node" parent="CharacterBody2D"]
 
-[node name="Move" type="Node" parent="Components" node_paths=PackedStringArray("character_body")]
+[node name="Move" type="Node" parent="CharacterBody2D/Components" node_paths=PackedStringArray("character_body")]
 script = ExtResource("3_gt47n")
 speed = 50.0
 character_body = NodePath("../..")
 metadata/_custom_type_script = "uid://dw80ftrcbp75l"
 
-[node name="Health" type="Node" parent="Components"]
+[node name="Health" type="Node" parent="CharacterBody2D/Components"]
 script = ExtResource("5_rttkd")
 my_name = "pawn"
 max_time = 10.0
 metadata/_custom_type_script = "uid://bbneqxo5ptna7"
 
-[node name="Time" type="Label" parent="."]
+[node name="Time" type="Label" parent="CharacterBody2D"]
 offset_left = -5.0
 offset_top = -18.0
 offset_right = 5.0
@@ -163,9 +164,9 @@ vertical_alignment = 1
 [node name="TailsManager" type="Node2D" parent="." node_paths=PackedStringArray("_start_points_parent", "_area_of_attack", "health")]
 script = ExtResource("7_16d4i")
 _initial_tails_count = 3
-_start_points_parent = NodePath("../Sprite2D")
-_area_of_attack = NodePath("../Sprite2D/AttackArea")
-health = NodePath("../Components/Health")
+_start_points_parent = NodePath("../CharacterBody2D/Sprite2D")
+_area_of_attack = NodePath("../CharacterBody2D/Sprite2D/AttackArea")
+health = NodePath("../CharacterBody2D/Components/Health")
 tail_scene = ExtResource("7_q2eht")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]

@@ -11,3 +11,9 @@ var is_alive: bool = true:
 	set (v):
 		is_alive = v
 		is_alive_changed.emit()
+
+func get_body_global_position()-> Vector2:
+	return global_position
+
+func get_body_node()-> Node2D:
+	return self

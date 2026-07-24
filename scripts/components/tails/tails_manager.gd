@@ -31,6 +31,7 @@ func _process(delta):
 	# Detecting entities
 	var detected_entities: Array[Entity]
 	for body: Node2D in _area_of_attack.get_overlapping_bodies():
+		body = body.get_parent()
 		if body is Entity:
 			if body.is_alive:
 				detected_entities.append(body)

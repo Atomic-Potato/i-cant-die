@@ -50,7 +50,7 @@ func _ready():
 func _process(_delta):
 	if not target or not target.is_alive: return
 	move_node.direction = detection_endpoint.global_position.direction_to(
-		target.global_position + _offset)
+		target.get_body_global_position() + _offset)
 
 func _on_target_removed()-> void:
 	detection_endpoint.monitoring = false
@@ -65,6 +65,7 @@ func _on_target_set()-> void:
 	detection_endpoint.monitoring = true
 	rope.has_endpoint = true
 	rope.end_point = detection_endpoint
+	detection_endpoint.global_position = rope.get_end_point_position()
 	state = State.ATTACKING
 
 	move_node.is_active = true
