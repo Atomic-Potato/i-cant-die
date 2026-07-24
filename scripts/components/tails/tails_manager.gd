@@ -24,7 +24,9 @@ func _ready():
 	_initialize_tails()
 
 func _process(delta):
-	if not _area_of_attack.monitoring: return
+	if not _area_of_attack.monitoring: 
+		if not _attacked_entities.is_empty(): _clear_all_attacks()
+		return
 	
 	# Detecting entities
 	var detected_entities: Array[Entity]
@@ -107,6 +109,11 @@ func get_total_damage()-> float:
 	if not _tails.is_empty(): total = _tails[0].damage.get_damage() * _tails.size()
 	return total
 
+
+func _clear_all_attacks()-> void:
+	for attacked: Entity in _attacked_entities:
+		_relax_tails_on_entity(attacked)
+	_attacked_entities.clear()
 
 
 #
