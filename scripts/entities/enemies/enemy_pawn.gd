@@ -1,5 +1,7 @@
 class_name EnemyPawn extends Enemy
 
+const ANIM_DAMAGED: StringName = "damaged"
+
 @export var rotation_speed: float = 10
 @export_category("Logic")
 @export var move: Move
@@ -7,6 +9,7 @@ class_name EnemyPawn extends Enemy
 @export_category("Components")
 @export var sprite: Sprite2D
 @export var label_time: Label
+@export var animator: AnimationPlayer
 
 var target_position: Vector2
 
@@ -15,6 +18,9 @@ func _ready():
 	Events.player.is_alive_changed.connect(func(v: bool): if not v: target_position = Vector2.ZERO)
 	health.signal_time_changed.connect(_update_time_label)
 	health.signal_time_depleted.connect(_commit_unalive)
+	
+	# animations
+	health.signal_damaged.connect(func(): animator.play(ANIM_DAMAGED))
 
 func _process(delta):
 	if not is_alive: return

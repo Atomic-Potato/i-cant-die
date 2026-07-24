@@ -5,6 +5,8 @@ class_name SpawnerProperties extends Resource
 @export var distance_from_spawn_node: float = 225
 @export var spawn_time_range: Vector2 = Vector2(1,1)
 @export var health_range: Vector2 = Vector2(10,10)
+@export_range(-180, 180)
+var spawn_angle_range: float = 15
 
 var current_spawn_time: float = spawn_time_range.y:
 	set(v):
@@ -32,7 +34,8 @@ func instantiate_entity(parent: Node, ctxt: Context)-> void:
 	entity.initialize(ctxt)
 	entity.health.time = current_health
 	# NOTE: the direction is intentionally biased to be in front of the player
-	var direction: Vector2 = Vector2.from_angle(spawn_rotation + randf_range(-PI/4, PI/4))
+	var direction: Vector2 = Vector2.from_angle(
+		spawn_rotation + randf_range(-deg_to_rad(spawn_angle_range), deg_to_rad(spawn_angle_range)))
 	entity.global_position = spawn_position + direction * distance_from_spawn_node
 	spawned_entities.append(entity)
 	parent.add_child(entity)

@@ -10,6 +10,8 @@ class_name Health extends Node
 		if time != old_time: signal_time_changed.emit()
 		if time < 0.1: signal_time_depleted.emit() 
 
+signal signal_damaged
+signal signal_healed
 signal signal_time_changed
 signal signal_time_depleted
 
@@ -18,4 +20,6 @@ func modify(amount: float)-> float:
 	var prev_time: float = time
 	time += amount
 	#print("Modified health of: " + my_name + " " + str(amount))
+	if amount < 0: signal_damaged.emit()
+	else: signal_healed.emit()
 	return prev_time - time

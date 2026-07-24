@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://dyviulr1ch25r"]
+[gd_scene load_steps=4 format=3 uid="uid://dyviulr1ch25r"]
 
 [ext_resource type="PackedScene" uid="uid://dx7vjoqyfg3sy" path="res://components/entities/player/player.tscn" id="1_2mgkc"]
 [ext_resource type="PackedScene" uid="uid://3x1y7iq1ipgu" path="res://components/systems/enemy_spawner.tscn" id="2_tsgde"]
+[ext_resource type="Script" uid="uid://d0y2cpg64kl63" path="res://resources/spawner_properties/spawner_properties.gd" id="3_pmfem"]
 
 [node name="world" type="Node2D"]
 
@@ -9,3 +10,4 @@
 position = Vector2(128, 128)
 
 [node name="EnemySpawner" parent="." instance=ExtResource("2_tsgde")]
+spawners = Array[ExtResource("3_pmfem")]([])

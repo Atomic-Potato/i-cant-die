@@ -16,6 +16,7 @@ damage = NodePath("Damage")
 move_node = NodePath("DetectionEndPoint/MoveNode")
 
 [node name="Rope" parent="." instance=ExtResource("1_fxafv")]
+has_startpoint = false
 
 [node name="DetectionEndPoint" type="Area2D" parent="."]
 collision_layer = 0

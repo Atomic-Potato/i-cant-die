@@ -1,7 +1,7 @@
 # i have followed this blog mainly but modified it quite heavily:
 # https://blog.devgenius.io/verlet-integration-simulating-rope-physics-in-unity-b4f0ffde38fb
 
-class_name RopeRenderer extends Node
+class_name RopeRenderer extends Node2D
 
 class VerletNode:
 	## Position
@@ -24,7 +24,7 @@ class VerletNode:
 @export var end_point_texture_rotator_parent: Node2D # gosh wtf is this name
 @export var end_point_texture_rotator: Node2D
 @export var end_point_texture: TextureRect
-
+	
 var _nodes: Array[VerletNode]
 var extra_node_distance: float:
 	set(v):
@@ -39,10 +39,10 @@ func _ready():
 		else Vector2.ZERO
 		
 	for i in range(_nodes_count):
-		var postion: Vector2 = Vector2(
+		var postion: Vector2 = to_local(Vector2(
 			lerp(start_position.x, end_position.x, float(i)/float(_nodes_count-1)),
 			lerp(start_position.y, end_position.y, float(i)/float(_nodes_count-1))
-		)
+		))
 		var node: VerletNode = VerletNode.new()
 		node.pos = postion
 		node.pos_prev = postion
@@ -55,8 +55,8 @@ func _physics_process(delta: float):
 	_update_nodes_positions(delta)
 	for i in range(_rope_stiffness):
 		_fix_nodes_positions()
-		if has_startpoint: _nodes[0].pos = start_point.global_position
-		if has_endpoint: _nodes[_nodes.size()-1].pos = end_point.global_position
+		if has_startpoint: _nodes[0].pos = to_local(start_point.global_position)
+		if has_endpoint: _nodes[_nodes.size()-1].pos = to_local(end_point.global_position)
 	_render()
 
 func _update_nodes_positions(delta: float) -> void:
@@ -66,7 +66,7 @@ func _update_nodes_positions(delta: float) -> void:
 	for i in range(0, _nodes.size()):
 		var current := _nodes[i].pos
 		var velocity := (current - _nodes[i].pos_prev) * 0.999
-		var friction: Vector2 = -velocity.normalized() * _air_friction
+		var friction: Vector2 = -velocity * _air_friction
 
 		_nodes[i].pos = current + velocity + friction + gravity * delta * delta
 		_nodes[i].pos_prev = current

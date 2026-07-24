@@ -23,7 +23,6 @@ sprite = NodePath("Sprite2D")
 health = NodePath("Components/Health")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-rotation = -1.5708
 texture = ExtResource("1_4w2h4")
 
 [node name="Marker2D" type="Marker2D" parent="Sprite2D"]
