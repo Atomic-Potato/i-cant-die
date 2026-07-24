@@ -69,6 +69,8 @@ func shortest_distance_angle_lerp(start: Vector2, end: Vector2, t: float)-> Vect
 
 func get_ticks_sec()-> float: return Time.get_ticks_msec() * 0.001
 
+
+
 ## Used to cancel coroutines
 class CancellationToken:
 	var is_canceled: bool = false

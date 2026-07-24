@@ -15,13 +15,29 @@ var health: Health:
 	set(v):
 		health = v
 		damage.health = health
-var target: Vector2:
+
+## Set this to null to relax the tail
+var target: Entity:
 	set(v):
 		target = v
-		if target != Vector2.ZERO: 
+		if target and target.is_alive: 
 			_on_target_set()
+			target.is_alive_changed.connect(
+				func(): if target and not target.is_alive: _on_target_removed())
 		else:
 			_on_target_removed()
+
+signal state_changed
+var state: State = State.RELAXED:
+	set(v):
+		state = v
+		state_changed.emit()
+
+enum State{
+	RELAXED, ATTACKING
+}
+
+var _offset: Vector2 
 
 func _ready():
 	if start_point:
@@ -29,18 +45,27 @@ func _ready():
 		rope.start_point = start_point
 	detection_endpoint.monitoring = false
 	detection_endpoint.monitorable = false
-	pass
+	_offset = Vector2(randf_range(-5, 5), randf_range(-5, 5))
 
 func _process(_delta):
-	if target == Vector2.ZERO: return
-	move_node.direction = detection_endpoint.global_position.direction_to(target)
+	if not target or not target.is_alive: return
+	move_node.direction = detection_endpoint.global_position.direction_to(
+		target.global_position + _offset)
 
 func _on_target_removed()-> void:
 	detection_endpoint.monitoring = false
 	rope.has_endpoint = false
 	rope.end_point = null
+	state = State.RELAXED
+
+	move_node.is_active = false
+	move_node.node.position= Vector2.ZERO
 
 func _on_target_set()-> void:
 	detection_endpoint.monitoring = true
 	rope.has_endpoint = true
 	rope.end_point = detection_endpoint
+	state = State.ATTACKING
+
+	move_node.is_active = true
+	

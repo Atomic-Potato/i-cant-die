@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bvcv10mvvgn6w"]
+
+[ext_resource type="PackedScene" uid="uid://b67wqf3od5sch" path="res://components/entities/tails/tail.tscn" id="1_236no"]
+
+[node name="PawnTail" instance=ExtResource("1_236no")]
+
+[node name="Damage" parent="." index="2"]
+damage_range = Vector2(-0.25, -0.1)

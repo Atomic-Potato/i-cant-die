@@ -14,6 +14,7 @@ func _ready():
 	Events.player.position_changed.connect(func(position: Vector2): target_position = position)
 	Events.player.is_alive_changed.connect(func(v: bool): if not v: target_position = Vector2.ZERO)
 	health.signal_time_changed.connect(_update_time_label)
+	health.signal_time_depleted.connect(_commit_unalive)
 
 func _process(delta):
 	if not is_alive: return
@@ -31,8 +32,11 @@ func _process_rotation(delta: float)-> void:
 	sprite.rotation = ctxt.funky.lerp_angle(
 		sprite.rotation, sprite.global_position, target_position, rotation_speed, delta)
 
-
-
+func _commit_unalive()-> void:
+	is_alive = false
+	sprite.hide()
+	await get_tree().create_timer(.1).timeout
+	queue_free()
 
 
 

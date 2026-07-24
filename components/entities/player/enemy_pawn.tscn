@@ -1,19 +1,18 @@
-[gd_scene load_steps=11 format=3 uid="uid://c5uis0m4nd48i"]
+[gd_scene load_steps=10 format=3 uid="uid://c5uis0m4nd48i"]
 
 [ext_resource type="Script" uid="uid://dm2c2ka25hro" path="res://scripts/entities/enemies/enemy_pawn.gd" id="1_3a6d2"]
 [ext_resource type="Texture2D" uid="uid://t0cs2crfu7dt" path="res://graphics/enemies/pawn/enemy_pawn.png" id="1_cyxay"]
 [ext_resource type="Script" uid="uid://dw80ftrcbp75l" path="res://scripts/components/move.gd" id="3_gt47n"]
 [ext_resource type="FontFile" uid="uid://e3jvg0ihgniu" path="res://graphics/fonts/Tiny5-Regular.ttf" id="4_gt47n"]
-[ext_resource type="Script" uid="uid://h7ribiwapdge" path="res://scripts/components/damage.gd" id="4_nnecg"]
 [ext_resource type="Script" uid="uid://bbneqxo5ptna7" path="res://scripts/components/health.gd" id="5_rttkd"]
 [ext_resource type="Script" uid="uid://drht6u0hjn74e" path="res://scripts/components/tails/tails_manager.gd" id="7_16d4i"]
-[ext_resource type="PackedScene" uid="uid://b67wqf3od5sch" path="res://components/tail.tscn" id="7_q2eht"]
+[ext_resource type="PackedScene" uid="uid://bvcv10mvvgn6w" path="res://components/entities/tails/pawn_tail.tscn" id="7_q2eht"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ltuvo"]
 radius = 4.12311
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gt47n"]
-radius = 9.0
+radius = 12.0
 
 [node name="EnemyPawn" type="CharacterBody2D" node_paths=PackedStringArray("move", "sprite", "label_time", "health")]
 collision_layer = 16
@@ -27,25 +26,26 @@ health = NodePath("Components/Health")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_ltuvo")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="AttackArea" type="Area2D" parent="."]
 collision_layer = 16
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+position = Vector2(9, 0)
 shape = SubResource("CircleShape2D_gt47n")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_cyxay")
 
 [node name="Tail Start" type="Marker2D" parent="Sprite2D"]
-position = Vector2(-7, 2.27374e-13)
+position = Vector2(9.33013, 0.19071)
 scale = Vector2(0.533013, 0.919071)
 
 [node name="Tail Start2" type="Marker2D" parent="Sprite2D"]
-position = Vector2(-5, -3)
+position = Vector2(11.3301, -2.80929)
 scale = Vector2(0.533013, 0.919071)
 
 [node name="Tail Start3" type="Marker2D" parent="Sprite2D"]
-position = Vector2(-5, 2)
+position = Vector2(11.3301, 2.19071)
 scale = Vector2(0.533013, 0.919071)
 
 [node name="Components" type="Node" parent="."]
@@ -55,13 +55,6 @@ script = ExtResource("3_gt47n")
 speed = 50.0
 character_body = NodePath("../..")
 metadata/_custom_type_script = "uid://dw80ftrcbp75l"
-
-[node name="Damage" type="Node" parent="Components" node_paths=PackedStringArray("health", "area")]
-script = ExtResource("4_nnecg")
-damage_range = Vector2(-0.25, -1.5)
-health = NodePath("../Health")
-area = NodePath("../../Area2D")
-metadata/_custom_type_script = "uid://h7ribiwapdge"
 
 [node name="Health" type="Node" parent="Components"]
 script = ExtResource("5_rttkd")
@@ -80,9 +73,10 @@ text = "0.0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TailsManager" type="Node2D" parent="." node_paths=PackedStringArray("_start_points_parent", "health")]
+[node name="TailsManager" type="Node2D" parent="." node_paths=PackedStringArray("_start_points_parent", "_area_of_attack", "health")]
 script = ExtResource("7_16d4i")
 _initial_tails_count = 3
 _start_points_parent = NodePath("../Sprite2D")
-tail_scene = ExtResource("7_q2eht")
+_area_of_attack = NodePath("../AttackArea")
 health = NodePath("../Components/Health")
+tail_scene = ExtResource("7_q2eht")

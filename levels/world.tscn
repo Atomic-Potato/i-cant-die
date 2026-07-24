@@ -1,12 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://dyviulr1ch25r"]
+[gd_scene load_steps=2 format=3 uid="uid://dyviulr1ch25r"]
 
 [ext_resource type="PackedScene" uid="uid://dx7vjoqyfg3sy" path="res://components/entities/player/player.tscn" id="1_2mgkc"]
-[ext_resource type="PackedScene" uid="uid://c5uis0m4nd48i" path="res://components/entities/player/enemy_pawn.tscn" id="2_tsgde"]
 
 [node name="world" type="Node2D"]
 
 [node name="Player" parent="." instance=ExtResource("1_2mgkc")]
 position = Vector2(128, 128)
-
-[node name="EnemyPawn" parent="." instance=ExtResource("2_tsgde")]
-position = Vector2(238, 18)

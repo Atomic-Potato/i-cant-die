@@ -1,12 +1,17 @@
-[gd_scene load_steps=6 format=3 uid="uid://dx7vjoqyfg3sy"]
+[gd_scene load_steps=9 format=3 uid="uid://dx7vjoqyfg3sy"]
 
 [ext_resource type="Texture2D" uid="uid://dbm0x8yjohy2w" path="res://graphics/player/player.png" id="1_4w2h4"]
 [ext_resource type="Script" uid="uid://c13kjhnu6hhu6" path="res://scripts/entities/player.gd" id="1_omgnn"]
 [ext_resource type="Script" uid="uid://dw80ftrcbp75l" path="res://scripts/components/move.gd" id="2_yrs2i"]
 [ext_resource type="Script" uid="uid://bbneqxo5ptna7" path="res://scripts/components/health.gd" id="4_k87f5"]
+[ext_resource type="Script" uid="uid://drht6u0hjn74e" path="res://scripts/components/tails/tails_manager.gd" id="5_wdtix"]
+[ext_resource type="PackedScene" uid="uid://bx38j1lem83t1" path="res://components/entities/tails/player_tail.tscn" id="6_2573b"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yrs2i"]
 radius = 14.0357
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wdtix"]
+radius = 128.004
 
 [node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("move", "sprite", "health")]
 collision_mask = 0
@@ -17,10 +22,29 @@ sprite = NodePath("Sprite2D")
 health = NodePath("Components/Health")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = -1.5708
 texture = ExtResource("1_4w2h4")
+
+[node name="Marker2D" type="Marker2D" parent="Sprite2D"]
+position = Vector2(-16, 0)
+
+[node name="Marker2D2" type="Marker2D" parent="Sprite2D"]
+position = Vector2(-18, -2)
+
+[node name="Marker2D3" type="Marker2D" parent="Sprite2D"]
+position = Vector2(-18, 2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_yrs2i")
+
+[node name="AttackArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+shape = SubResource("CircleShape2D_wdtix")
+debug_color = Color(1, 0, 0.117647, 0.203922)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 editor_draw_limits = true
@@ -35,4 +59,14 @@ metadata/_custom_type_script = "uid://dw80ftrcbp75l"
 [node name="Health" type="Node" parent="Components"]
 script = ExtResource("4_k87f5")
 my_name = "player"
+time = 30.0
 metadata/_custom_type_script = "uid://bbneqxo5ptna7"
+
+[node name="TailsManager" type="Node2D" parent="." node_paths=PackedStringArray("_start_points_parent", "_area_of_attack", "health")]
+script = ExtResource("5_wdtix")
+_initial_tails_count = 3
+_start_points_parent = NodePath("../Sprite2D")
+_area_of_attack = NodePath("../AttackArea")
+health = NodePath("../Components/Health")
+tail_scene = ExtResource("6_2573b")
+metadata/_custom_type_script = "uid://drht6u0hjn74e"

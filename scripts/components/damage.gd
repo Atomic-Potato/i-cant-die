@@ -1,7 +1,9 @@
 class_name Damage extends Node
 
-## This should be negative, otherwise your healthing that mf
+## This should be negative, otherwise your healing that mf.
 @export var damage_range: Vector2 = Vector2(-.25, -4) 
+## if on: Damage is greater the lower the health
+@export var is_greater_with_time: bool
 ## Time between each attack 
 @export var damage_interval: float = 1
 @export var has_life_steal: bool = true
@@ -33,7 +35,10 @@ func _attack_helper(entity: Entity)-> void:
 	attack_token = null
 
 func get_damage()-> float:
-	return remap(health.time, 0, health.max_time, damage_range.x, damage_range.y)
+	if is_greater_with_time:
+		return remap(health.time, 0, health.max_time, damage_range.y, damage_range.x)
+	else:
+		return remap(health.time, 0, health.max_time, damage_range.x, damage_range.y)
 
 
 

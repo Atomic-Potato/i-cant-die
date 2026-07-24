@@ -18,7 +18,7 @@ move_node = NodePath("DetectionEndPoint/MoveNode")
 [node name="Rope" parent="." instance=ExtResource("1_fxafv")]
 
 [node name="DetectionEndPoint" type="Area2D" parent="."]
-collision_layer = 16
+collision_layer = 0
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionEndPoint"]
@@ -26,6 +26,7 @@ shape = SubResource("CircleShape2D_1aisv")
 
 [node name="MoveNode" type="Node" parent="DetectionEndPoint" node_paths=PackedStringArray("node")]
 script = ExtResource("2_ku4jv")
+speed = 250.0
 node = NodePath("..")
 metadata/_custom_type_script = "uid://bm4i3j731csre"
 

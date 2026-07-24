@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://bx38j1lem83t1"]
+
+[ext_resource type="PackedScene" uid="uid://b67wqf3od5sch" path="res://components/entities/tails/tail.tscn" id="1_65atj"]
+
+[node name="PlayerTail" instance=ExtResource("1_65atj")]
+
+[node name="DetectionEndPoint" parent="." index="1"]
+collision_mask = 16
+
+[node name="Damage" parent="." index="2"]
+is_greater_with_time = true
