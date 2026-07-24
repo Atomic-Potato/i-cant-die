@@ -102,7 +102,10 @@ func _get_closest_to_aoe(a, b) -> bool:
 		return true
 	return false
 
-
+func get_total_damage()-> float:
+	var total: float
+	if not _tails.is_empty(): total = _tails[0].damage.get_damage() * _tails.size()
+	return total
 
 
 

@@ -5,4 +5,4 @@
 [node name="PawnTail" instance=ExtResource("1_236no")]
 
 [node name="Damage" parent="." index="2"]
-damage_range = Vector2(-0.25, -0.1)
+damage_range = Vector2(-1, -1)

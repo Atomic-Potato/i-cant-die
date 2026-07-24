@@ -13,11 +13,12 @@ radius = 14.0357
 [sub_resource type="CircleShape2D" id="CircleShape2D_wdtix"]
 radius = 128.004
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("move", "sprite", "health")]
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("move", "tails_manager", "sprite", "health")]
 collision_mask = 0
 motion_mode = 1
 script = ExtResource("1_omgnn")
 move = NodePath("Components/Move")
+tails_manager = NodePath("TailsManager")
 sprite = NodePath("Sprite2D")
 health = NodePath("Components/Health")
 
