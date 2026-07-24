@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://b67wqf3od5sch"]
 
-[ext_resource type="Script" uid="uid://b0qj1dwoib5if" path="res://scripts/components/tail.gd" id="1_a03u3"]
+[ext_resource type="Script" uid="uid://b0qj1dwoib5if" path="res://scripts/components/tails/tail.gd" id="1_a03u3"]
 [ext_resource type="PackedScene" uid="uid://cxdnmuf4rik5e" path="res://components/rope.tscn" id="1_fxafv"]
 [ext_resource type="Script" uid="uid://h7ribiwapdge" path="res://scripts/components/damage.gd" id="2_1aisv"]
 [ext_resource type="Script" uid="uid://bm4i3j731csre" path="res://scripts/components/move_node.gd" id="2_ku4jv"]

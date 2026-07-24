@@ -1,7 +1,5 @@
 class_name EnemyPawn extends Enemy
 
-@export var tail: Tail
-
 @export var rotation_speed: float = 10
 @export_category("Logic")
 @export var move: Move
@@ -16,11 +14,8 @@ func _ready():
 	Events.player.position_changed.connect(func(position: Vector2): target_position = position)
 	Events.player.is_alive_changed.connect(func(v: bool): if not v: target_position = Vector2.ZERO)
 	health.signal_time_changed.connect(_update_time_label)
-	tail.health = health
 
 func _process(delta):
-	tail.target = target_position
-	
 	if not is_alive: return
 	health.time -= delta
 	_process_movement()

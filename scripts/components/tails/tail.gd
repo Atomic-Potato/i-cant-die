@@ -1,6 +1,10 @@
 class_name Tail extends Node
 
-@export var start_point: Marker2D
+@export var start_point: Marker2D:
+	set(v):
+		start_point = v
+		rope.has_startpoint = true
+		rope.start_point = start_point
 @export var detection_endpoint: Area2D
 @export var rope: RopeRenderer
 @export var damage: Damage
@@ -20,8 +24,9 @@ var target: Vector2:
 			_on_target_removed()
 
 func _ready():
-	rope.has_startpoint = true
-	rope.start_point = start_point
+	if start_point:
+		rope.has_startpoint = true
+		rope.start_point = start_point
 	detection_endpoint.monitoring = false
 	detection_endpoint.monitorable = false
 	pass

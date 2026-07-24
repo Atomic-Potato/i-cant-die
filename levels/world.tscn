@@ -9,4 +9,4 @@
 position = Vector2(128, 128)
 
 [node name="EnemyPawn" parent="." instance=ExtResource("2_tsgde")]
-position = Vector2(314, 130)
+position = Vector2(238, 18)
