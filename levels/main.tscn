@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://c27l6a0qfqg42"]
+[gd_scene load_steps=12 format=3 uid="uid://c27l6a0qfqg42"]
 
 [ext_resource type="Script" uid="uid://bcw2n07mihuww" path="res://scripts/initializer.gd" id="1_wdj6m"]
 [ext_resource type="PackedScene" uid="uid://dw1iqc7i8spxo" path="res://components/autoloads/context.tscn" id="2_l8qe7"]
@@ -7,6 +7,110 @@
 [ext_resource type="Texture2D" uid="uid://cvjaja8v1dilf" path="res://graphics/user_interface/screen_border.png" id="4_m1504"]
 [ext_resource type="FontFile" uid="uid://c7v354d74787s" path="res://graphics/fonts/m5x7.ttf" id="5_ifaiv"]
 [ext_resource type="FontFile" uid="uid://e3jvg0ihgniu" path="res://graphics/fonts/Tiny5-Regular.ttf" id="7_qy63d"]
+
+[sub_resource type="Animation" id="Animation_qy63d"]
+resource_name = "game_start"
+length = 2.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Overlay:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Overlay:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_6et1j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Overlay:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Overlay:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_etqu2"]
+resource_name = "game_end"
+length = 2.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Overlay:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(2.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_trigger_game_restart"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Overlay:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_etqu2"]
+_data = {
+&"RESET": SubResource("Animation_6et1j"),
+&"game_end": SubResource("Animation_etqu2"),
+&"game_start": SubResource("Animation_qy63d")
+}
 
 [node name="main" type="Node" node_paths=PackedStringArray("context")]
 script = ExtResource("1_wdj6m")
@@ -20,7 +124,7 @@ context = NodePath("Context")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="UserInterface" type="Control" parent="CanvasLayer" node_paths=PackedStringArray("label_player_time_seconds", "label_player_time_mseconds", "label_player_damage_seconds", "label_player_damage_mseconds")]
+[node name="UserInterface" type="Control" parent="CanvasLayer" node_paths=PackedStringArray("animator", "label_player_time_seconds", "label_player_time_mseconds", "label_player_damage_seconds", "label_player_damage_mseconds")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -30,10 +134,16 @@ grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("4_5k4jt")
+animator = NodePath("AnimationPlayer")
 label_player_time_seconds = NodePath("PlayerTime/PlayerTimeSec")
 label_player_time_mseconds = NodePath("PlayerTime/VBoxContainer/PlayerTimeMSec")
 label_player_damage_seconds = NodePath("PlayerDamage/PlayerTimeSec")
 label_player_damage_mseconds = NodePath("PlayerDamage/VBoxContainer/PlayerTimeMSec")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/UserInterface"]
+libraries = {
+&"": SubResource("AnimationLibrary_etqu2")
+}
 
 [node name="ScreenBorder" type="TextureRect" parent="CanvasLayer/UserInterface"]
 layout_mode = 1
@@ -109,3 +219,12 @@ theme_override_font_sizes/font_size = 8
 text = ".0"
 horizontal_alignment = 1
 vertical_alignment = 2
+
+[node name="Overlay" type="ColorRect" parent="CanvasLayer/UserInterface"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
