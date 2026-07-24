@@ -43,14 +43,19 @@ func instantiate_entity(parent: Node, ctxt: Context)-> void:
 func start_spawning(parent: Node, scene_tree: SceneTree, ctxt: Context)-> void:
 	if _spawning_token: return
 	_spawning_token = Funky.CancellationToken.new()
+	parent.add_child.call_deferred(_spawning_token)
 	spawn_loop(parent, scene_tree, ctxt)
 
 func spawn_loop(parent: Node, scene_tree: SceneTree, ctxt: Context)-> void:
 	while(not _spawning_token.is_canceled):
+		if not parent: 
+			push_warning("NO PARENT FOUND FOR THE SPANWER!!!")
+			return
 		instantiate_entity(parent, ctxt)
 		var spawn_time: float = randf_range(current_spawn_time - .5, current_spawn_time + .5)
 		spawn_time = clamp(spawn_time, 0, current_spawn_time + .5)
 		await scene_tree.create_timer(spawn_time).timeout
+	_spawning_token.queue_free()
 	_spawning_token = null
 
 func stop_spawning()-> void:

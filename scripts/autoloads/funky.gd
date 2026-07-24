@@ -72,7 +72,7 @@ func get_ticks_sec()-> float: return Time.get_ticks_msec() * 0.001
 
 
 ## Used to cancel coroutines
-class CancellationToken:
+class CancellationToken extends Node:
 	var is_canceled: bool = false
 	var is_job_done: bool = false
 	

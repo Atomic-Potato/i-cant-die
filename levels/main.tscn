@@ -12,11 +12,11 @@
 script = ExtResource("1_wdj6m")
 context = NodePath("Context")
 
-[node name="Context" parent="." instance=ExtResource("2_l8qe7")]
-
 [node name="World2D" type="Node2D" parent="."]
 
 [node name="world" parent="World2D" instance=ExtResource("3_l8qe7")]
+
+[node name="Context" parent="." instance=ExtResource("2_l8qe7")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
