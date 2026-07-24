@@ -23,6 +23,10 @@ func _ready():
 	health.signal_time_depleted.connect(_commit_unalive)
 	is_alive_changed.connect(func(): Events.player.is_alive_changed.emit(is_alive))
 	
+	tails_manager.damaged_entity.connect(func(d): Events.player.damaged_entity.emit(d))
+	Events.game_info.level_changed.connect(func(lvl, max_xp): 
+		if lvl > 0: tails_manager.add_tail())
+	
 	# animations
 	health.signal_damaged.connect(func(): animator.play(ANIM_DAMAGED))
 

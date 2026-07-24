@@ -9,4 +9,4 @@
 position = Vector2(128, 128)
 
 [node name="EnemySpawner" parent="." instance=ExtResource("2_tsgde")]
-game_speed = 0.001
+game_speed = 5000.0

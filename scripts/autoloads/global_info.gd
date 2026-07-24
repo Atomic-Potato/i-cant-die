@@ -1,10 +1,21 @@
 class_name GlobalInfo extends Node
 
-func _ready():
-	_ready_delayed()
-	
-func _ready_delayed():
-	await get_tree().create_timer(1).timeout
+@export var initial_level_xp: int = 20
+@export var xp_added_next_level: int = 10
+
+var level: int:
+	set(v):
+		level = v
+		Events.game_info.level_changed.emit(level, get_level_max_xp(level))
+var experience: int:
+	set(v):
+		experience = v
+		Events.game_info.experience_changed.emit(experience)
+
+var current_level_xp: int:
+	set(v):
+		current_level_xp = v
+		Events.game_info.current_level_xp_changed.emit(v)
 
 var _current_guid: int = -1
 func get_guid()-> int:
@@ -13,6 +24,17 @@ func get_guid()-> int:
 
 var main_player_entity: Entity
 
+func _ready():
+	_ready_delayed()
+	Events.player.damaged_entity.connect(func(d): gain_xp())
+	
+func _ready_delayed():
+	await get_tree().create_timer(.1).timeout
+	# NOTE: triggering the signals
+	level = 0
+	experience = 0
+	current_level_xp = 0
+
 ## Returns axis input direction WITHOUT NORMALIZING
 func get_axis_input_direction()-> Vector2:
 	var direction: Vector2 = Vector2(
@@ -20,3 +42,23 @@ func get_axis_input_direction()-> Vector2:
 		Input.get_axis("up", "down")
 	)
 	return direction
+
+func get_level_max_xp(level: int)-> int:
+	return initial_level_xp + xp_added_next_level * level
+
+func gain_xp(amount: int = 1)-> void:
+	experience += amount
+	current_level_xp += amount
+	while (current_level_xp >= get_level_max_xp(level)):
+		level += 1
+		current_level_xp -= get_level_max_xp(level)
+
+
+
+
+
+
+
+
+
+#

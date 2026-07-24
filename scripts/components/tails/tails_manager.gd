@@ -11,6 +11,8 @@ var is_active: bool = true:
 		is_active = v
 		_area_of_attack.monitoring = v
 
+signal damaged_entity(damage: float)
+
 ## indicates the index of the next valid starting point
 var _next_start_point: int = -1
 var _start_points: Array[Marker2D]
@@ -89,6 +91,8 @@ func add_tail()-> void:
 	_next_start_point = (_next_start_point + 1) % _start_points.size()
 	self.add_child(tail)
 	_tails.append(tail)
+	
+	tail.damaged_entity.connect(func(d): damaged_entity.emit(d))
 
 func _get_available_tail()-> Tail:
 	for tail: Tail in _tails:

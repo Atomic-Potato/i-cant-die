@@ -10,6 +10,8 @@ class_name Tail extends Node
 @export var damage: Damage
 @export var move_node: MoveNode
 
+signal damaged_entity(damage: float)
+
 ## NOTE: Remember to assign this externally
 var health: Health:
 	set(v):
@@ -46,6 +48,7 @@ func _ready():
 	detection_endpoint.monitoring = false
 	detection_endpoint.monitorable = false
 	_offset = Vector2(randf_range(-5, 5), randf_range(-5, 5))
+	damage.damaged_entity.connect(func(d): damaged_entity.emit(d))
 
 func _process(_delta):
 	if not target or not target.is_alive: return

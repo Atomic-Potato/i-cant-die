@@ -96,6 +96,30 @@ position = Vector2(-6, -11)
 [node name="Marker2D3" type="Marker2D" parent="CharacterBody2D/Sprite2D"]
 position = Vector2(-6, 10)
 
+[node name="Marker2D4" type="Marker2D" parent="CharacterBody2D/Sprite2D"]
+position = Vector2(-8, 5)
+
+[node name="Marker2D5" type="Marker2D" parent="CharacterBody2D/Sprite2D"]
+position = Vector2(-10, 2)
+
+[node name="Marker2D6" type="Marker2D" parent="CharacterBody2D/Sprite2D"]
+position = Vector2(-9, -3)
+
+[node name="Marker2D7" type="Marker2D" parent="CharacterBody2D/Sprite2D"]
+position = Vector2(-8, -7)
+
+[node name="Marker2D8" type="Marker2D" parent="CharacterBody2D/Sprite2D"]
+position = Vector2(-3, -7)
+
+[node name="Marker2D9" type="Marker2D" parent="CharacterBody2D/Sprite2D"]
+position = Vector2(-3, 4)
+
+[node name="Marker2D10" type="Marker2D" parent="CharacterBody2D/Sprite2D"]
+position = Vector2(-3, -2)
+
+[node name="Marker2D11" type="Marker2D" parent="CharacterBody2D/Sprite2D"]
+position = Vector2(-3, 1)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
 shape = SubResource("CircleShape2D_yrs2i")
 
@@ -120,12 +144,12 @@ metadata/_custom_type_script = "uid://dw80ftrcbp75l"
 [node name="Health" type="Node" parent="CharacterBody2D/Components"]
 script = ExtResource("4_k87f5")
 my_name = "player"
-max_time = 10.0
+max_time = 20.0
+time = 20.0
 metadata/_custom_type_script = "uid://bbneqxo5ptna7"
 
 [node name="TailsManager" type="Node2D" parent="." node_paths=PackedStringArray("_start_points_parent", "_area_of_attack", "health")]
 script = ExtResource("5_wdtix")
-_initial_tails_count = 3
 _start_points_parent = NodePath("../CharacterBody2D/Sprite2D")
 _area_of_attack = NodePath("../CharacterBody2D/AttackArea")
 health = NodePath("../CharacterBody2D/Components/Health")

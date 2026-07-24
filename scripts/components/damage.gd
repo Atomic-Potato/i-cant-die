@@ -10,6 +10,8 @@ class_name Damage extends Node
 @export var health: Health
 @export var area: Area2D
 
+signal damaged_entity(damage: float)
+
 var ctxt: Context
 func initialize(context: Context = null):
 	self.ctxt = context
@@ -32,6 +34,7 @@ func _attack_helper(entity: Entity)-> void:
 	#print("Damaging entit: ", entity.name, " for: ", get_damage())
 	var stolen_life: float = entity.health.modify(get_damage())
 	health.modify(stolen_life)
+	damaged_entity.emit(get_damage())
 	await get_tree().create_timer(damage_interval).timeout
 	attack_token = null
 

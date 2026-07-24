@@ -8,5 +8,4 @@
 collision_mask = 16
 
 [node name="Damage" parent="." index="2"]
-damage_range = Vector2(-0.25, -2.25)
-is_greater_with_time = true
+damage_range = Vector2(-0.25, -1)
