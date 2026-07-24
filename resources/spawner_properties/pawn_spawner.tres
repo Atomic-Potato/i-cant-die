@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpawnerProperties" load_steps=3 format=3 uid="uid://dk0n3q71j4bh3"]
+
+[ext_resource type="Script" uid="uid://d0y2cpg64kl63" path="res://resources/spawner_properties/spawner_properties.gd" id="1_5ht86"]
+[ext_resource type="PackedScene" uid="uid://c5uis0m4nd48i" path="res://components/entities/player/enemy_pawn.tscn" id="1_i86gh"]
+
+[resource]
+script = ExtResource("1_5ht86")
+entity_scene = ExtResource("1_i86gh")
+maximum_entities = 100
+distance_from_spawn_node = 225.0
+spawn_time_range = Vector2(0.1, 2)
+health_range = Vector2(10, 1000)
+metadata/_custom_type_script = "uid://d0y2cpg64kl63"

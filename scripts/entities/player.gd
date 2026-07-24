@@ -7,6 +7,10 @@ class_name Player extends Entity
 @export_category("Components")
 @export var sprite: Sprite2D
 
+func initialize(context: Context = null):
+	super.initialize(context)
+	ctxt.global_info.main_player_entity = self
+
 func _ready():
 	health.signal_time_changed.connect(func():
 		Events.player.time_changed.emit(health.time)
@@ -28,9 +32,7 @@ func _process_movement():
 
 var _previous_position: Vector2
 func _process_position()-> void:
-	if move.character_body.position != _previous_position:
-		_previous_position = move.character_body.position
-		Events.player.position_changed.emit(move.character_body.position)
+	Events.player.position_changed.emit(move.character_body.position)
 
 func _process_rotation(delta: float)-> void:
 	sprite.rotation = ctxt.funky.lerp_angle(

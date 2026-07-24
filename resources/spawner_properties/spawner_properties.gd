@@ -1,0 +1,61 @@
+class_name SpawnerProperties extends Resource
+
+@export var entity_scene: PackedScene
+@export var maximum_entities: int = 100
+@export var distance_from_spawn_node: float = 225
+@export var spawn_time_range: Vector2 = Vector2(1,1)
+@export var health_range: Vector2 = Vector2(10,10)
+
+var current_spawn_time: float = spawn_time_range.y:
+	set(v):
+		current_spawn_time = clamp(v, spawn_time_range.x, spawn_time_range.y)
+var current_health: float = health_range.x:
+	set(v):
+		current_health = clamp(v, health_range.x, health_range.y)
+
+var spawned_entities: Array[Entity]
+var _spawning_token: Funky.CancellationToken
+
+func instantiate_entity(parent: Node, center_position: Vector2, ctxt: Context)-> void:
+	# freeing any deleted entities from the array
+	var alive_entities: Array[Entity]
+	for i in range(spawned_entities.size()):
+		if is_instance_valid(spawned_entities[i]): 
+			alive_entities.append(spawned_entities[i])
+	spawned_entities = alive_entities
+	
+	if spawned_entities.size() >= maximum_entities: return
+	var entity: Entity = entity_scene.instantiate()
+	entity.initialize(ctxt)
+	entity.health.time = current_health
+	entity.global_position = center_position + Vector2.from_angle(randf_range(-PI, PI)) * distance_from_spawn_node
+	spawned_entities.append(entity)
+	parent.add_child(entity)
+
+func start_spawning(parent: Node, scene_tree: SceneTree, center_node: Node2D, ctxt: Context)-> void:
+	if _spawning_token: return
+	_spawning_token = Funky.CancellationToken.new()
+	spawn_loop(parent, scene_tree, center_node, ctxt)
+
+func spawn_loop(parent: Node, scene_tree: SceneTree, center_node: Node2D, ctxt: Context)-> void:
+	while(not _spawning_token.is_canceled):
+		instantiate_entity(parent, center_node.global_position, ctxt)
+		var spawn_time: float = randf_range(current_spawn_time - .5, current_spawn_time + .5)
+		spawn_time = clamp(spawn_time, 0, current_spawn_time + .5)
+		await scene_tree.create_timer(spawn_time).timeout
+	_spawning_token = null
+
+func stop_spawning()-> void:
+	_spawning_token.is_canceled = true
+
+
+
+
+
+
+
+
+
+
+
+#

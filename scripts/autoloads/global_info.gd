@@ -11,6 +11,8 @@ func get_guid()-> int:
 	_current_guid += 1
 	return _current_guid
 
+var main_player_entity: Entity
+
 ## Returns axis input direction WITHOUT NORMALIZING
 func get_axis_input_direction()-> Vector2:
 	var direction: Vector2 = Vector2(

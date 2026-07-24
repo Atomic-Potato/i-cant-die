@@ -27,13 +27,13 @@ rotation = -1.5708
 texture = ExtResource("1_4w2h4")
 
 [node name="Marker2D" type="Marker2D" parent="Sprite2D"]
-position = Vector2(-16, 0)
+position = Vector2(-5, -2.18557e-07)
 
 [node name="Marker2D2" type="Marker2D" parent="Sprite2D"]
-position = Vector2(-18, -2)
+position = Vector2(-6, -11)
 
 [node name="Marker2D3" type="Marker2D" parent="Sprite2D"]
-position = Vector2(-18, 2)
+position = Vector2(-6, 10)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_yrs2i")
@@ -60,7 +60,7 @@ metadata/_custom_type_script = "uid://dw80ftrcbp75l"
 [node name="Health" type="Node" parent="Components"]
 script = ExtResource("4_k87f5")
 my_name = "player"
-time = 30.0
+max_time = 10.0
 metadata/_custom_type_script = "uid://bbneqxo5ptna7"
 
 [node name="TailsManager" type="Node2D" parent="." node_paths=PackedStringArray("_start_points_parent", "_area_of_attack", "health")]

@@ -36,6 +36,7 @@ window/stretch/scale_mode="integer"
 folder_colors={
 "res://components/": "orange",
 "res://graphics/": "teal",
+"res://resources/": "yellow",
 "res://scripts/": "red"
 }
 

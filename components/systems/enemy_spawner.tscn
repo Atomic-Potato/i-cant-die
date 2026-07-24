@@ -1,0 +1,9 @@
+[gd_scene load_steps=4 format=3 uid="uid://3x1y7iq1ipgu"]
+
+[ext_resource type="Script" uid="uid://bow07odmo45ns" path="res://scripts/systems/enemy_spawner/enemy_spawner.gd" id="1_5exux"]
+[ext_resource type="Script" uid="uid://d0y2cpg64kl63" path="res://resources/spawner_properties/spawner_properties.gd" id="2_6w6v6"]
+[ext_resource type="Resource" uid="uid://dk0n3q71j4bh3" path="res://resources/spawner_properties/pawn_spawner.tres" id="3_srfk8"]
+
+[node name="EnemySpawner" type="Node2D"]
+script = ExtResource("1_5exux")
+spawners = Array[ExtResource("2_6w6v6")]([ExtResource("3_srfk8")])
