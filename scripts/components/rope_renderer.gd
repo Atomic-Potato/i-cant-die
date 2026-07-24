@@ -31,12 +31,16 @@ var extra_node_distance: float:
 
 func _ready():
 	var end_position: Vector2 = end_point.global_position if end_point \
-		else start_point.global_position + Vector2.DOWN * 10
+		else start_point.global_position + Vector2.DOWN * 10 if start_point \
+		else Vector2.ZERO
 	
+	var start_position: Vector2 = start_point.global_position if start_point \
+		else Vector2.ZERO
+		
 	for i in range(_nodes_count):
 		var postion: Vector2 = Vector2(
-			lerp(start_point.global_position.x, end_position.x, float(i)/float(_nodes_count-1)),
-			lerp(start_point.global_position.y, end_position.y, float(i)/float(_nodes_count-1))
+			lerp(start_position.x, end_position.x, float(i)/float(_nodes_count-1)),
+			lerp(start_position.y, end_position.y, float(i)/float(_nodes_count-1))
 		)
 		var node: VerletNode = VerletNode.new()
 		node.pos = postion

@@ -1,5 +1,6 @@
 class_name Player extends Entity
 
+@export var rotation_speed: float = 10
 @export_category("Logic")
 @export var move: Move
 @export_category("Components")
@@ -10,12 +11,14 @@ func _ready():
 		Events.player.time_changed.emit(health.time)
 	)
 	health.signal_time_depleted.connect(_commit_unalive)
+	is_alive_changed.connect(func(): Events.player.is_alive_changed.emit(is_alive))
 
 func _process(delta):
 	if not is_alive: return
 	health.time -= delta
 	_process_movement()
 	_process_position()
+	_process_rotation(delta)
 	
 func _process_movement():
 	move.direction = ctxt.global_info.get_axis_input_direction().normalized()
@@ -25,6 +28,10 @@ func _process_position()-> void:
 	if move.character_body.position != _previous_position:
 		_previous_position = move.character_body.position
 		Events.player.position_changed.emit(move.character_body.position)
+
+func _process_rotation(delta: float)-> void:
+	sprite.rotation = ctxt.funky.lerp_angle(
+		sprite.rotation, sprite.global_position, sprite.global_position + move.direction, rotation_speed, delta)
 
 func _commit_unalive()-> void:
 	is_alive = false

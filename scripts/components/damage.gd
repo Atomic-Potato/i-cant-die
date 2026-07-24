@@ -13,6 +13,7 @@ func initialize(context: Context = null):
 	self.ctxt = context
 
 func _process(delta):
+	if not area.monitoring: return
 	for body: Node2D in area.get_overlapping_bodies():
 		if body is Entity:
 			_attack(body)

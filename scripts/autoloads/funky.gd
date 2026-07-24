@@ -47,6 +47,11 @@ func get_distance_from_target(current: float, target: float, range_start: float,
 		distance = remap(current, target, range_end, 1, 0)
 	return distance
 
+## Returns angle in radians. To be used with with _process. 
+func lerp_angle(current_angle: float, current_position: Vector2, target_position: Vector2, rotation_speed: float, delta: float)-> float:
+	var target_rotation = (target_position - current_position).angle()
+	var weight: float = 1 - exp(-rotation_speed * delta)
+	return lerpf(current_angle, target_rotation, weight)
 
 func shortest_distance_angle(start: Vector2, end: Vector2)-> float:
 	return acos(deg_to_rad(start.dot(end)))

@@ -6,7 +6,7 @@
 [ext_resource type="FontFile" uid="uid://e3jvg0ihgniu" path="res://graphics/fonts/Tiny5-Regular.ttf" id="4_gt47n"]
 [ext_resource type="Script" uid="uid://h7ribiwapdge" path="res://scripts/components/damage.gd" id="4_nnecg"]
 [ext_resource type="Script" uid="uid://bbneqxo5ptna7" path="res://scripts/components/health.gd" id="5_rttkd"]
-[ext_resource type="Script" uid="uid://dkepj6qtodqny" path="res://scripts/components/rope_renderer.gd" id="6_q2eht"]
+[ext_resource type="PackedScene" uid="uid://b67wqf3od5sch" path="res://components/tail.tscn" id="7_q2eht"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ltuvo"]
 radius = 4.12311
@@ -14,10 +14,11 @@ radius = 4.12311
 [sub_resource type="CircleShape2D" id="CircleShape2D_gt47n"]
 radius = 9.0
 
-[node name="EnemyPawn" type="CharacterBody2D" node_paths=PackedStringArray("move", "sprite", "label_time", "health")]
+[node name="EnemyPawn" type="CharacterBody2D" node_paths=PackedStringArray("tail", "move", "sprite", "label_time", "health")]
 collision_layer = 16
 collision_mask = 16
 script = ExtResource("1_3a6d2")
+tail = NodePath("Tails/Tail")
 move = NodePath("Components/Move")
 sprite = NodePath("Sprite2D")
 label_time = NodePath("Time")
@@ -60,57 +61,6 @@ my_name = "pawn"
 max_time = 10.0
 metadata/_custom_type_script = "uid://bbneqxo5ptna7"
 
-[node name="Tails" type="Node" parent="Components"]
-
-[node name="RopeRenderer" type="Node" parent="Components/Tails" node_paths=PackedStringArray("_line_renderer", "start_point")]
-script = ExtResource("6_q2eht")
-_nodes_count = 6
-_rope_stiffness = 5
-_line_renderer = NodePath("Line2D")
-start_point = NodePath("../../../Sprite2D/Tail Start")
-has_endpoint = false
-metadata/_custom_type_script = "uid://dkepj6qtodqny"
-
-[node name="Line2D" type="Line2D" parent="Components/Tails/RopeRenderer"]
-width = 1.0
-
-[node name="RopeRenderer2" type="Node" parent="Components/Tails" node_paths=PackedStringArray("_line_renderer", "start_point")]
-script = ExtResource("6_q2eht")
-_nodes_count = 6
-_distance_between_nodes = 5.0
-_line_renderer = NodePath("Line2D")
-start_point = NodePath("../../../Sprite2D/Tail Start")
-has_endpoint = false
-metadata/_custom_type_script = "uid://dkepj6qtodqny"
-
-[node name="Line2D" type="Line2D" parent="Components/Tails/RopeRenderer2"]
-width = 1.0
-
-[node name="RopeRenderer3" type="Node" parent="Components/Tails" node_paths=PackedStringArray("_line_renderer", "start_point")]
-script = ExtResource("6_q2eht")
-_nodes_count = 6
-_distance_between_nodes = 5.0
-_rope_stiffness = 2
-_line_renderer = NodePath("Line2D")
-start_point = NodePath("../../../Sprite2D/Tail Start")
-has_endpoint = false
-metadata/_custom_type_script = "uid://dkepj6qtodqny"
-
-[node name="Line2D" type="Line2D" parent="Components/Tails/RopeRenderer3"]
-width = 1.0
-
-[node name="RopeRenderer4" type="Node" parent="Components/Tails" node_paths=PackedStringArray("_line_renderer", "start_point")]
-script = ExtResource("6_q2eht")
-_nodes_count = 6
-_rope_stiffness = 4
-_line_renderer = NodePath("Line2D")
-start_point = NodePath("../../../Sprite2D/Tail Start")
-has_endpoint = false
-metadata/_custom_type_script = "uid://dkepj6qtodqny"
-
-[node name="Line2D" type="Line2D" parent="Components/Tails/RopeRenderer4"]
-width = 1.0
-
 [node name="Time" type="Label" parent="."]
 offset_left = -5.0
 offset_top = -18.0
@@ -121,3 +71,8 @@ theme_override_font_sizes/font_size = 8
 text = "0.0"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Tails" type="Node2D" parent="."]
+
+[node name="Tail" parent="Tails" node_paths=PackedStringArray("start_point") instance=ExtResource("7_q2eht")]
+start_point = NodePath("../../Sprite2D/Tail Start")

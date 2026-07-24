@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://cxdnmuf4rik5e"]
+
+[ext_resource type="Script" uid="uid://dkepj6qtodqny" path="res://scripts/components/rope_renderer.gd" id="1_0knx4"]
+
+[node name="Rope" type="Node" node_paths=PackedStringArray("_line_renderer")]
+script = ExtResource("1_0knx4")
+_nodes_count = 6
+_rope_stiffness = 5
+_line_renderer = NodePath("Line2D")
+has_startpoint = false
+has_endpoint = false
+metadata/_custom_type_script = "uid://dkepj6qtodqny"
+
+[node name="Line2D" type="Line2D" parent="."]
+width = 1.0

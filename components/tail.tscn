@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://b67wqf3od5sch"]
+
+[ext_resource type="Script" uid="uid://b0qj1dwoib5if" path="res://scripts/components/tail.gd" id="1_a03u3"]
+[ext_resource type="PackedScene" uid="uid://cxdnmuf4rik5e" path="res://components/rope.tscn" id="1_fxafv"]
+[ext_resource type="Script" uid="uid://h7ribiwapdge" path="res://scripts/components/damage.gd" id="2_1aisv"]
+[ext_resource type="Script" uid="uid://bm4i3j731csre" path="res://scripts/components/move_node.gd" id="2_ku4jv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1aisv"]
+radius = 1.0
+
+[node name="Tail" type="Node2D" node_paths=PackedStringArray("detection_endpoint", "rope", "damage", "move_node")]
+script = ExtResource("1_a03u3")
+detection_endpoint = NodePath("DetectionEndPoint")
+rope = NodePath("Rope")
+damage = NodePath("Damage")
+move_node = NodePath("DetectionEndPoint/MoveNode")
+
+[node name="Rope" parent="." instance=ExtResource("1_fxafv")]
+
+[node name="DetectionEndPoint" type="Area2D" parent="."]
+collision_layer = 16
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionEndPoint"]
+shape = SubResource("CircleShape2D_1aisv")
+
+[node name="MoveNode" type="Node" parent="DetectionEndPoint" node_paths=PackedStringArray("node")]
+script = ExtResource("2_ku4jv")
+node = NodePath("..")
+metadata/_custom_type_script = "uid://bm4i3j731csre"
+
+[node name="Damage" type="Node" parent="." node_paths=PackedStringArray("area")]
+script = ExtResource("2_1aisv")
+area = NodePath("../DetectionEndPoint")
+metadata/_custom_type_script = "uid://h7ribiwapdge"
