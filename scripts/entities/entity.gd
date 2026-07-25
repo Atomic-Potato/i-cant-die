@@ -17,3 +17,6 @@ func get_body_global_position()-> Vector2:
 
 func get_body_node()-> Node2D:
 	return self
+
+func set_attack_frequency(value: float)-> bool:
+	return false

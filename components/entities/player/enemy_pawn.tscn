@@ -9,10 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://bvcv10mvvgn6w" path="res://components/entities/tails/pawn_tail.tscn" id="7_q2eht"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ltuvo"]
-radius = 12.0
+radius = 10.0499
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gt47n"]
-radius = 14.0357
+radius = 18.0
 
 [sub_resource type="Animation" id="Animation_16d4i"]
 length = 0.001
@@ -98,12 +98,13 @@ _data = {
 &"damaged": SubResource("Animation_q2eht")
 }
 
-[node name="EnemyPawn" type="Node2D" node_paths=PackedStringArray("move", "sprite", "label_time", "animator", "health")]
+[node name="EnemyPawn" type="Node2D" node_paths=PackedStringArray("move", "sprite", "label_time", "animator", "tails_manager", "health")]
 script = ExtResource("1_3a6d2")
 move = NodePath("CharacterBody2D/Components/Move")
 sprite = NodePath("CharacterBody2D/Sprite2D")
 label_time = NodePath("CharacterBody2D/Time")
 animator = NodePath("AnimationPlayer")
+tails_manager = NodePath("TailsManager")
 health = NodePath("CharacterBody2D/Components/Health")
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="."]
@@ -133,7 +134,7 @@ collision_layer = 0
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Sprite2D/AttackArea"]
-position = Vector2(13, 1)
+position = Vector2(20, 1)
 shape = SubResource("CircleShape2D_gt47n")
 
 [node name="Components" type="Node" parent="CharacterBody2D"]

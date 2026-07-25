@@ -20,7 +20,9 @@ var _tails: Array[Tail]
 
 var _attacked_entities: Array[Entity]
 
-func _ready():
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context
 	is_active = true
 	_area_of_attack.monitorable = false
 	_initialize_tails()
@@ -120,6 +122,10 @@ func get_total_damage()-> float:
 func modify_attack_frequency(amount_added: float)-> void:
 	for tail: Tail in _tails:
 		tail.damage.damage_interval += amount_added
+
+func set_attack_frequency(value: float)-> void:
+	for tail: Tail in _tails:
+		tail.damage.damage_interval = value
 
 func _clear_all_attacks()-> void:
 	for attacked: Entity in _attacked_entities:

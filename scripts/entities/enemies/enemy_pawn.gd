@@ -10,8 +10,13 @@ const ANIM_DAMAGED: StringName = "damaged"
 @export var sprite: Sprite2D
 @export var label_time: Label
 @export var animator: AnimationPlayer
+@export var tails_manager: TailsManager
 
 var target_position: Vector2
+
+func initialize(context: Context = null):
+	super.initialize(context)
+	tails_manager.initialize(context)
 
 func _ready():
 	Events.player.position_changed.connect(func(position: Vector2): target_position = position)
@@ -52,5 +57,8 @@ func get_body_global_position()-> Vector2:
 func get_body_node()-> Node2D:
 	return move.character_body
 
+func set_attack_frequency(value: float)-> bool:
+	tails_manager.set_attack_frequency(value)
+	return true
 
 #

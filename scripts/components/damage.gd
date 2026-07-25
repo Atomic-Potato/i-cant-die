@@ -38,7 +38,6 @@ func _attack_helper(entity: Entity)-> void:
 	var stolen_life: float = entity.health.modify(get_damage())
 	health.modify(stolen_life)
 	damaged_entity.emit(get_damage())
-	print(damage_interval)
 	await get_tree().create_timer(damage_interval).timeout
 	attack_token = null
 

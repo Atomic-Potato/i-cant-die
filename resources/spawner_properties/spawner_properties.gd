@@ -5,6 +5,7 @@ class_name SpawnerProperties extends Resource
 @export var distance_from_spawn_node: float = 225
 @export var spawn_time_range: Vector2 = Vector2(1,1)
 @export var health_range: Vector2 = Vector2(10,10)
+@export var attack_frequnecy_range: Vector2 = Vector2(0.01,1)
 @export_range(-180, 180)
 var spawn_angle_range: float = 15
 
@@ -14,12 +15,18 @@ var current_spawn_time: float = spawn_time_range.y:
 var current_health: float = health_range.x:
 	set(v):
 		current_health = clamp(v, health_range.x, health_range.y)
+var current_attack_frequency: float = attack_frequnecy_range.y:
+	set(v):
+		current_attack_frequency = clamp(v, attack_frequnecy_range.x, attack_frequnecy_range.y)
+
 
 var spawned_entities: Array[Entity]
 var _spawning_token: Funky.CancellationToken
 
 var spawn_position: Vector2
 var spawn_rotation: float
+## the velocity of the spawn_position (e.g. player is the spawn position, this would their velocity)
+var spawn_position_velocity: Vector2
 
 func instantiate_entity(parent: Node, ctxt: Context)-> void:
 	# freeing any deleted entities from the array
@@ -34,9 +41,12 @@ func instantiate_entity(parent: Node, ctxt: Context)-> void:
 	entity.initialize(ctxt)
 	entity.health.max_time = current_health
 	entity.health.time = current_health
+	entity.set_attack_frequency(current_attack_frequency)
 	# NOTE: the direction is intentionally biased to be in front of the player
+	var angle_range: float = deg_to_rad(
+		180 if spawn_position_velocity.length() <= 0.1 else  spawn_angle_range)
 	var direction: Vector2 = Vector2.from_angle(
-		spawn_rotation + randf_range(-deg_to_rad(spawn_angle_range), deg_to_rad(spawn_angle_range)))
+		spawn_rotation + randf_range(-angle_range, angle_range))
 	entity.get_body_node().global_position = spawn_position + direction * distance_from_spawn_node
 	spawned_entities.append(entity)
 	parent.add_child(entity)

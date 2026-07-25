@@ -64,6 +64,7 @@ func _process(delta):
 	
 func _process_movement():
 	move.direction = ctxt.global_info.get_axis_input_direction().normalized()
+	Events.player.velocity_changed.emit(move.character_body.velocity)
 
 var _previous_position: Vector2
 func _process_position()-> void:
