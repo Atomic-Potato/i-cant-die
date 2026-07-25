@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://dx7vjoqyfg3sy"]
+[gd_scene load_steps=13 format=3 uid="uid://dx7vjoqyfg3sy"]
 
 [ext_resource type="Texture2D" uid="uid://dbm0x8yjohy2w" path="res://graphics/player/player.png" id="1_4w2h4"]
 [ext_resource type="Script" uid="uid://c13kjhnu6hhu6" path="res://scripts/entities/player.gd" id="1_omgnn"]
@@ -72,6 +72,9 @@ _data = {
 &"RESET": SubResource("Animation_8adti"),
 &"damaged": SubResource("Animation_2573b")
 }
+
+[sub_resource type="SkeletonModificationStack2D" id="SkeletonModificationStack2D_2573b"]
+modification_count = 1
 
 [node name="Player" type="Node2D" node_paths=PackedStringArray("move", "tails_manager", "sprite", "animator", "health")]
 script = ExtResource("1_omgnn")
@@ -161,3 +164,8 @@ root_node = NodePath("../CharacterBody2D")
 libraries = {
 &"": SubResource("AnimationLibrary_8adti")
 }
+
+[node name="Skeleton2D" type="Skeleton2D" parent="."]
+modification_stack = SubResource("SkeletonModificationStack2D_2573b")
+
+[node name="Bone2D" type="Bone2D" parent="Skeleton2D"]
