@@ -150,7 +150,6 @@ metadata/_custom_type_script = "uid://bbneqxo5ptna7"
 
 [node name="TailsManager" type="Node2D" parent="." node_paths=PackedStringArray("_start_points_parent", "_area_of_attack", "health")]
 script = ExtResource("5_wdtix")
-_initial_tails_count = 3
 _start_points_parent = NodePath("../CharacterBody2D/Sprite2D")
 _area_of_attack = NodePath("../CharacterBody2D/AttackArea")
 health = NodePath("../CharacterBody2D/Components/Health")

@@ -3,6 +3,10 @@ class_name Player extends Entity
 const ANIM_DAMAGED: StringName = "damaged"
 
 @export var rotation_speed: float = 10
+
+@export_category("Upgrades")
+@export var health_added_upgrade: float = 2.5
+@export var damage_frequency_reduction_upgrade: float = -.025
 @export_category("Logic")
 @export var move: Move
 @export var tails_manager: TailsManager
@@ -41,7 +45,9 @@ func _ready():
 	Events.game_info.triggered_player_damage_upgrade.connect(_upgrade_damage)
 	
 	# animations
-	health.signal_damaged.connect(func(): animator.play(ANIM_DAMAGED))
+	health.signal_damaged.connect(func(): 
+		animator.stop()
+		animator.play(ANIM_DAMAGED))
 
 func _process(delta):
 	if not is_alive: return
@@ -80,12 +86,12 @@ func get_body_node()-> Node2D:
 	return move.character_body
 
 func _upgrade_life()-> void:
-	# TODO: health upgrade logic 
 	health_upgrades += 1
+	health.max_time += health_added_upgrade
 
 func _upgrade_damage()-> void:
-	# TODO: damage upgrade logic 
 	damage_upgrades += 1
+	tails_manager.modify_attack_frequency(damage_frequency_reduction_upgrade)
 
 
 

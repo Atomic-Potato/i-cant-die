@@ -20,7 +20,9 @@ func _ready():
 	health.signal_time_depleted.connect(_commit_unalive)
 	
 	# animations
-	health.signal_damaged.connect(func(): animator.play(ANIM_DAMAGED))
+	health.signal_damaged.connect(func(): 
+		animator.stop()
+		animator.play(ANIM_DAMAGED))
 
 func _process(delta):
 	if not is_alive: return

@@ -469,6 +469,5 @@ rotation = 1.5708
 pivot_offset = Vector2(128, 0)
 theme_override_fonts/font = ExtResource("5_ifaiv")
 theme_override_font_sizes/font_size = 32
-text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1

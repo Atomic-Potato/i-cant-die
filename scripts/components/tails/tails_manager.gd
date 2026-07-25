@@ -110,11 +110,16 @@ func _get_closest_to_aoe(a, b) -> bool:
 		return true
 	return false
 
+## returns total damage per second
 func get_total_damage()-> float:
 	var total: float
-	if not _tails.is_empty(): total = _tails[0].damage.get_damage() * _tails.size()
+	if not _tails.is_empty(): 
+		total = (_tails[0].damage.get_damage() / _tails[0].damage.damage_interval) * _tails.size()
 	return total
 
+func modify_attack_frequency(amount_added: float)-> void:
+	for tail: Tail in _tails:
+		tail.damage.damage_interval += amount_added
 
 func _clear_all_attacks()-> void:
 	for attacked: Entity in _attacked_entities:

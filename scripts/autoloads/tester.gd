@@ -25,6 +25,8 @@ func _process(_delta):
 	if Input.is_action_pressed("dev_modifier"): 
 		pass
 	else:
+		if Input.is_action_pressed("dev_give_xp"):
+			Events.game.give_player_xp.emit(10)
 		pass
 
 ## Returns path

@@ -5,7 +5,10 @@ class_name Damage extends Node
 ## if on: Damage is greater the lower the health
 @export var is_greater_with_time: bool
 ## Time between each attack 
-@export var damage_interval: float = 1
+@export var damage_interval: float = 1:
+	set(v):
+		damage_interval = v
+		if damage_interval <= 0: damage_interval = 0.001
 @export var has_life_steal: bool = true
 @export var health: Health
 @export var area: Area2D
@@ -35,6 +38,7 @@ func _attack_helper(entity: Entity)-> void:
 	var stolen_life: float = entity.health.modify(get_damage())
 	health.modify(stolen_life)
 	damaged_entity.emit(get_damage())
+	print(damage_interval)
 	await get_tree().create_timer(damage_interval).timeout
 	attack_token = null
 

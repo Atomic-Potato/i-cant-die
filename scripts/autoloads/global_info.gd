@@ -32,6 +32,7 @@ var main_player_entity: Entity
 func _ready():
 	_ready_delayed()
 	Events.player.damaged_entity.connect(func(d): gain_xp())
+	Events.game.give_player_xp.connect(gain_xp)
 	
 	Events.ui.button_player_upgrade_life_pressed.connect(func():
 		if consume_upgrade_point(): Events.game_info.triggered_player_life_upgrade.emit()
@@ -39,6 +40,7 @@ func _ready():
 	Events.ui.button_player_upgrade_damage_pressed.connect(func():
 		if consume_upgrade_point(): Events.game_info.triggered_player_damage_upgrade.emit()
 	)
+	
 	
 func _ready_delayed():
 	await get_tree().create_timer(.1).timeout

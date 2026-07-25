@@ -8,6 +8,7 @@ var ui: UserInterfaceEvents = UserInterfaceEvents.new()
 
 class GameEvents:
 	signal trigger_restart
+	signal give_player_xp(amount: int)
 
 class GameInfoEvents:
 	signal level_changed(level: int, max_level_xp: int)
