@@ -1,40 +1,13 @@
-[gd_scene load_steps=19 format=3 uid="uid://c27l6a0qfqg42"]
+[gd_scene load_steps=24 format=3 uid="uid://c27l6a0qfqg42"]
 
 [ext_resource type="Script" uid="uid://bcw2n07mihuww" path="res://scripts/initializer.gd" id="1_wdj6m"]
 [ext_resource type="PackedScene" uid="uid://dw1iqc7i8spxo" path="res://components/autoloads/context.tscn" id="2_l8qe7"]
 [ext_resource type="PackedScene" uid="uid://dyviulr1ch25r" path="res://levels/world.tscn" id="3_l8qe7"]
 [ext_resource type="Script" uid="uid://nycu2hpohw5a" path="res://scripts/systems/user_interface.gd" id="4_5k4jt"]
 [ext_resource type="Texture2D" uid="uid://cvjaja8v1dilf" path="res://graphics/user_interface/screen_border.png" id="4_m1504"]
+[ext_resource type="PackedScene" uid="uid://bmqxehivp03bq" path="res://components/upgrade_icon.tscn" id="5_6et1j"]
 [ext_resource type="FontFile" uid="uid://c7v354d74787s" path="res://graphics/fonts/m5x7.ttf" id="5_ifaiv"]
 [ext_resource type="FontFile" uid="uid://e3jvg0ihgniu" path="res://graphics/fonts/Tiny5-Regular.ttf" id="7_qy63d"]
-
-[sub_resource type="Animation" id="Animation_qy63d"]
-resource_name = "game_start"
-length = 2.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Overlay:color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 2.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Overlay:visible")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
 
 [sub_resource type="Animation" id="Animation_6et1j"]
 length = 0.001
@@ -105,12 +78,60 @@ tracks/2/keys = {
 "values": [true]
 }
 
+[sub_resource type="Animation" id="Animation_qy63d"]
+resource_name = "game_start"
+length = 2.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Overlay:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Overlay:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_etqu2"]
 _data = {
 &"RESET": SubResource("Animation_6et1j"),
 &"game_end": SubResource("Animation_etqu2"),
 &"game_start": SubResource("Animation_qy63d")
 }
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6et1j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qy63d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_etqu2"]
+bg_color = Color(0.45098, 0.45098, 0.45098, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jw1n3"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
 
 [sub_resource type="ImageTexture" id="ImageTexture_qy63d"]
 
@@ -145,7 +166,7 @@ context = NodePath("Context")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="UserInterface" type="Control" parent="CanvasLayer" node_paths=PackedStringArray("animator", "label_player_time_seconds", "label_player_time_mseconds", "label_player_damage_seconds", "label_player_damage_mseconds", "label_level", "label_xp", "level_bar")]
+[node name="UserInterface" type="Control" parent="CanvasLayer" node_paths=PackedStringArray("animator", "label_player_time_seconds", "label_player_time_mseconds", "label_player_damage_seconds", "label_player_damage_mseconds", "label_level", "label_xp", "level_bar", "label_upgrade_points", "button_life_upgrade", "button_damage_upgrade", "life_upgrade_icons_parent", "damage_upgrade_icons_parent")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -161,8 +182,14 @@ label_player_time_mseconds = NodePath("PlayerTime/VBoxContainer/PlayerTimeMSec")
 label_player_damage_seconds = NodePath("PlayerDamage/PlayerTimeSec")
 label_player_damage_mseconds = NodePath("PlayerDamage/VBoxContainer/PlayerTimeMSec")
 label_level = NodePath("Level/LevelValue")
-label_xp = NodePath("XP/XPValue")
+label_xp = NodePath("XPValue")
 level_bar = NodePath("Levelbar")
+label_upgrade_points = NodePath("UpgradePoints")
+button_life_upgrade = NodePath("LifeButton")
+button_damage_upgrade = NodePath("DamageButton")
+life_upgrade_icons_parent = NodePath("LifeUpgrades")
+damage_upgrade_icons_parent = NodePath("DamageUpgrades")
+upgrade_icon_scene = ExtResource("5_6et1j")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/UserInterface"]
 libraries = {
@@ -178,15 +205,45 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_m1504")
 
+[node name="LifeUpgrades" type="HBoxContainer" parent="CanvasLayer/UserInterface"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 2.0
+offset_bottom = 3.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="LifeButton" type="Button" parent="CanvasLayer/UserInterface"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -5.5
+offset_top = 20.0
+offset_right = 5.5
+offset_bottom = 31.0
+grow_horizontal = 2
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_fonts/font = ExtResource("7_qy63d")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6et1j")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_qy63d")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_etqu2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jw1n3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_etqu2")
+theme_override_styles/normal = SubResource("StyleBoxFlat_etqu2")
+text = " +"
+
 [node name="PlayerTime" type="HBoxContainer" parent="CanvasLayer/UserInterface"]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -9.0
-offset_top = 5.0
+offset_top = 7.0
 offset_right = 9.0
-offset_bottom = 18.0
+offset_bottom = 20.0
 grow_horizontal = 2
 theme_override_constants/separation = 0
 alignment = 1
@@ -216,13 +273,13 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -13.0
-offset_top = 1.0
+offset_top = 3.0
 offset_right = 13.0
-offset_bottom = 10.0
+offset_bottom = 12.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("7_qy63d")
 theme_override_font_sizes/font_size = 8
-text = "life"
+text = "soul"
 horizontal_alignment = 1
 
 [node name="PlayerDamage" type="HBoxContainer" parent="CanvasLayer/UserInterface"]
@@ -233,9 +290,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -9.0
-offset_top = -20.0
+offset_top = -23.0
 offset_right = 9.0
-offset_bottom = -7.0
+offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 0
@@ -260,6 +317,30 @@ text = ".0"
 horizontal_alignment = 1
 vertical_alignment = 2
 
+[node name="DamageButton" type="Button" parent="CanvasLayer/UserInterface"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -5.5
+offset_top = -32.0
+offset_right = 5.5
+offset_bottom = -21.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+theme_override_fonts/font = ExtResource("7_qy63d")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6et1j")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_qy63d")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_etqu2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jw1n3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_etqu2")
+theme_override_styles/normal = SubResource("StyleBoxFlat_etqu2")
+text = " +"
+
 [node name="damage" type="Label" parent="CanvasLayer/UserInterface"]
 layout_mode = 1
 anchors_preset = 7
@@ -268,16 +349,28 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -13.0
-offset_top = -10.0
+offset_top = -13.0
 offset_right = 13.0
-offset_bottom = -1.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("7_qy63d")
 theme_override_font_sizes/font_size = 8
-text = "damage"
+text = "hunger"
 horizontal_alignment = 1
 vertical_alignment = 2
+
+[node name="DamageUpgrades" type="HBoxContainer" parent="CanvasLayer/UserInterface"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
 
 [node name="Overlay" type="ColorRect" parent="CanvasLayer/UserInterface"]
 visible = false
@@ -287,6 +380,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="Level" type="HBoxContainer" parent="CanvasLayer/UserInterface"]
 layout_mode = 0
@@ -301,7 +395,7 @@ theme_override_constants/separation = 1
 layout_mode = 2
 theme_override_fonts/font = ExtResource("7_qy63d")
 theme_override_font_sizes/font_size = 8
-text = "level"
+text = "evolution"
 horizontal_alignment = 1
 vertical_alignment = 2
 
@@ -312,33 +406,32 @@ theme_override_font_sizes/font_size = 8
 text = "69"
 vertical_alignment = 2
 
-[node name="XP" type="HBoxContainer" parent="CanvasLayer/UserInterface"]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 11.0
-offset_top = -29.0
-offset_right = 39.0
-offset_bottom = -20.0
-grow_vertical = 0
-rotation = 1.5708
-theme_override_constants/separation = 1
-alignment = 2
-
-[node name="XPValue" type="Label" parent="CanvasLayer/UserInterface/XP"]
+[node name="XP2" type="Label" parent="CanvasLayer/UserInterface"]
 layout_mode = 2
+offset_left = 11.0
+offset_top = 224.0
+offset_right = 42.0
+offset_bottom = 233.0
+rotation = 1.5708
 theme_override_fonts/font = ExtResource("7_qy63d")
 theme_override_font_sizes/font_size = 8
-text = "69"
+text = "devoured"
+horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="XP" type="Label" parent="CanvasLayer/UserInterface/XP"]
+[node name="XPValue" type="Label" parent="CanvasLayer/UserInterface"]
 layout_mode = 2
+offset_left = 11.0
+offset_top = -33.0
+offset_right = 267.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 1.5708
 theme_override_fonts/font = ExtResource("7_qy63d")
 theme_override_font_sizes/font_size = 8
-text = "XP"
-horizontal_alignment = 1
+text = "100"
+horizontal_alignment = 2
 vertical_alignment = 2
 
 [node name="Levelbar" type="VSlider" parent="CanvasLayer/UserInterface"]
@@ -360,4 +453,22 @@ theme_override_icons/tick = SubResource("ImageTexture_jw1n3")
 theme_override_styles/slider = SubResource("StyleBoxFlat_xdh4e")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_qy63d")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_6et1j")
-value = 50.0
+value = 100.0
+
+[node name="UpgradePoints" type="Label" parent="CanvasLayer/UserInterface"]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -101.0
+offset_right = 155.0
+offset_bottom = 26.0
+grow_vertical = 2
+rotation = 1.5708
+pivot_offset = Vector2(128, 0)
+theme_override_fonts/font = ExtResource("5_ifaiv")
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1

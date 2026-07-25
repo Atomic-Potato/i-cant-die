@@ -32,6 +32,7 @@ func instantiate_entity(parent: Node, ctxt: Context)-> void:
 	if spawned_entities.size() >= maximum_entities: return
 	var entity: Entity = entity_scene.instantiate()
 	entity.initialize(ctxt)
+	entity.health.max_time = current_health
 	entity.health.time = current_health
 	# NOTE: the direction is intentionally biased to be in front of the player
 	var direction: Vector2 = Vector2.from_angle(

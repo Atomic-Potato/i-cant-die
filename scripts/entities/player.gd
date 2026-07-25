@@ -10,6 +10,15 @@ const ANIM_DAMAGED: StringName = "damaged"
 @export var sprite: Sprite2D
 @export var animator: AnimationPlayer
 
+var health_upgrades: int = 0:
+	set(v):
+		health_upgrades = v
+		Events.player.life_upgraded.emit(v)
+var damage_upgrades: int = 0:
+	set(v):
+		damage_upgrades = v
+		Events.player.damage_upgraded.emit(v)
+
 func initialize(context: Context = null):
 	super.initialize(context)
 	ctxt.global_info.main_player_entity = self
@@ -26,6 +35,10 @@ func _ready():
 	tails_manager.damaged_entity.connect(func(d): Events.player.damaged_entity.emit(d))
 	Events.game_info.level_changed.connect(func(lvl, max_xp): 
 		if lvl > 0: tails_manager.add_tail())
+	
+	# upgrades
+	Events.game_info.triggered_player_life_upgrade.connect(_upgrade_life)
+	Events.game_info.triggered_player_damage_upgrade.connect(_upgrade_damage)
 	
 	# animations
 	health.signal_damaged.connect(func(): animator.play(ANIM_DAMAGED))
@@ -65,3 +78,29 @@ func get_body_global_position()-> Vector2:
 
 func get_body_node()-> Node2D:
 	return move.character_body
+
+func _upgrade_life()-> void:
+	# TODO: health upgrade logic 
+	health_upgrades += 1
+
+func _upgrade_damage()-> void:
+	# TODO: damage upgrade logic 
+	damage_upgrades += 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#

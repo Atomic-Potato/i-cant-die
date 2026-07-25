@@ -13,33 +13,6 @@ radius = 14.0357
 [sub_resource type="CircleShape2D" id="CircleShape2D_wdtix"]
 radius = 128.004
 
-[sub_resource type="Animation" id="Animation_2573b"]
-resource_name = "damaged"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.0333333, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../TailsManager:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.0333333, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
-}
-
 [sub_resource type="Animation" id="Animation_8adti"]
 length = 0.001
 tracks/0/type = "value"
@@ -65,6 +38,33 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_2573b"]
+resource_name = "damaged"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0333333, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../TailsManager:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0333333, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_8adti"]
@@ -144,12 +144,13 @@ metadata/_custom_type_script = "uid://dw80ftrcbp75l"
 [node name="Health" type="Node" parent="CharacterBody2D/Components"]
 script = ExtResource("4_k87f5")
 my_name = "player"
-max_time = 20.0
-time = 20.0
+max_time = 9.9
+time = 9.9
 metadata/_custom_type_script = "uid://bbneqxo5ptna7"
 
 [node name="TailsManager" type="Node2D" parent="." node_paths=PackedStringArray("_start_points_parent", "_area_of_attack", "health")]
 script = ExtResource("5_wdtix")
+_initial_tails_count = 3
 _start_points_parent = NodePath("../CharacterBody2D/Sprite2D")
 _area_of_attack = NodePath("../CharacterBody2D/AttackArea")
 health = NodePath("../CharacterBody2D/Components/Health")

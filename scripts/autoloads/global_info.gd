@@ -3,6 +3,11 @@ class_name GlobalInfo extends Node
 @export var initial_level_xp: int = 20
 @export var xp_added_next_level: int = 10
 
+var upgrade_points: int:
+	set(v):
+		upgrade_points = v
+		if upgrade_points < 0: upgrade_points = 0
+		Events.game_info.upgrade_points_changed.emit(upgrade_points)
 var level: int:
 	set(v):
 		level = v
@@ -28,6 +33,13 @@ func _ready():
 	_ready_delayed()
 	Events.player.damaged_entity.connect(func(d): gain_xp())
 	
+	Events.ui.button_player_upgrade_life_pressed.connect(func():
+		if consume_upgrade_point(): Events.game_info.triggered_player_life_upgrade.emit()
+	)
+	Events.ui.button_player_upgrade_damage_pressed.connect(func():
+		if consume_upgrade_point(): Events.game_info.triggered_player_damage_upgrade.emit()
+	)
+	
 func _ready_delayed():
 	await get_tree().create_timer(.1).timeout
 	# NOTE: triggering the signals
@@ -50,10 +62,16 @@ func gain_xp(amount: int = 1)-> void:
 	experience += amount
 	current_level_xp += amount
 	while (current_level_xp >= get_level_max_xp(level)):
+		current_level_xp -= get_level_max_xp(level) # NOTE: make sure this is first
 		level += 1
-		current_level_xp -= get_level_max_xp(level)
+		upgrade_points += 1
 
-
+## Returns true on success
+func consume_upgrade_point()-> bool:
+	if upgrade_points > 0:
+		upgrade_points -= 1
+		return true
+	return false
 
 
 

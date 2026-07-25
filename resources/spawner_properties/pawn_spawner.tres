@@ -6,8 +6,9 @@
 [resource]
 script = ExtResource("1_5ht86")
 entity_scene = ExtResource("1_i86gh")
-maximum_entities = 100
+maximum_entities = 1000
 distance_from_spawn_node = 225.0
 spawn_time_range = Vector2(0.1, 2)
-health_range = Vector2(10, 1000)
+health_range = Vector2(10, 100)
+spawn_angle_range = 15.0
 metadata/_custom_type_script = "uid://d0y2cpg64kl63"

@@ -4,8 +4,13 @@
 
 [node name="PlayerTail" instance=ExtResource("1_65atj")]
 
+[node name="Rope" parent="." index="0"]
+_nodes_count = 8
+_distance_between_nodes = 20.0
+
 [node name="DetectionEndPoint" parent="." index="1"]
 collision_mask = 16
 
 [node name="Damage" parent="." index="2"]
 damage_range = Vector2(-0.25, -1)
+is_greater_with_time = true
