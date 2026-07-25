@@ -1,17 +1,69 @@
-[gd_scene load_steps=4 format=3 uid="uid://caq8pqui1q838"]
+[gd_scene load_steps=11 format=3 uid="uid://caq8pqui1q838"]
 
 [ext_resource type="Script" uid="uid://c2dqbhhtjjedi" path="res://scripts/autoloads/audio_manager.gd" id="1_t5c0x"]
 [ext_resource type="Script" uid="uid://c0nml1p0266xg" path="res://scripts/systems/audio/sound.gd" id="2_63cro"]
+[ext_resource type="AudioStream" uid="uid://irc5ch0hbmuq" path="res://audio/SFX/tick_1.wav" id="3_20v4c"]
 [ext_resource type="Script" uid="uid://dc3lwgk3c6ohk" path="res://scripts/systems/audio/music.gd" id="3_lgrp4"]
+[ext_resource type="AudioStream" uid="uid://c2wj3gso07fwg" path="res://audio/SFX/button.wav" id="4_31854"]
+[ext_resource type="AudioStream" uid="uid://cktgau70dumay" path="res://audio/SFX/death.wav" id="6_27qre"]
+[ext_resource type="AudioStream" uid="uid://dbbn5l73kue72" path="res://audio/SFX/quick_static_noise.wav" id="6_sv6mf"]
+[ext_resource type="AudioStream" uid="uid://lf2qym6w4wx3" path="res://audio/SFX/spell_cast.wav" id="6_va5yv"]
+[ext_resource type="AudioStream" uid="uid://dtlua0f0hvhms" path="res://audio/SFX/levelup.wav" id="8_27qre"]
+[ext_resource type="AudioStream" uid="uid://d1foo4drqiw3s" path="res://audio/whitenoise.wav" id="10_1fkai"]
 
-[node name="AudioManager" type="Node2D"]
+[node name="AudioManager" type="Node2D" node_paths=PackedStringArray("sfx_player_attack", "sfx_player_damaged", "sfx_level_up", "sfx_player_death", "sfx_enemy_death", "sfx_upgrade")]
 script = ExtResource("1_t5c0x")
+sfx_player_attack = NodePath("SFX/PlayerAttack")
+sfx_player_damaged = NodePath("SFX/PlayerDamaged")
+sfx_level_up = NodePath("SFX/LevelUp")
+sfx_player_death = NodePath("SFX/PlayerDeath")
+sfx_enemy_death = NodePath("SFX/EnemyDeath")
+sfx_upgrade = NodePath("SFX/Upgrade")
+
+[node name="AudioListener2D" type="AudioListener2D" parent="."]
+current = true
 
 [node name="SFX" type="Node" parent="."]
 
-[node name="SampleSound" type="Node" parent="SFX"]
+[node name="PlayerAttack" type="Node" parent="SFX"]
 script = ExtResource("2_63cro")
+pitch_scale = 0.896
+streams = Array[AudioStream]([ExtResource("3_20v4c")])
+
+[node name="PlayerDamaged" type="Node" parent="SFX"]
+script = ExtResource("2_63cro")
+delay_till_next_play_ms = 100
+streams = Array[AudioStream]([ExtResource("4_31854")])
+
+[node name="PlayerDeath" type="Node" parent="SFX"]
+script = ExtResource("2_63cro")
+volume_db = -22.0
+streams = Array[AudioStream]([ExtResource("6_27qre")])
+
+[node name="EnemyDeath" type="Node" parent="SFX"]
+script = ExtResource("2_63cro")
+volume_db = -28.0
+pitch_scale = 0.75
+random_volume_offset_db = 2.0
+streams = Array[AudioStream]([ExtResource("6_sv6mf")])
+
+[node name="Upgrade" type="Node" parent="SFX"]
+script = ExtResource("2_63cro")
+volume_db = -6.0
+random_volume_offset_db = 2.0
+streams = Array[AudioStream]([ExtResource("6_va5yv")])
+
+[node name="LevelUp" type="Node" parent="SFX"]
+script = ExtResource("2_63cro")
+volume_db = 4.0
+random_volume_offset_db = 2.0
+streams = Array[AudioStream]([ExtResource("8_27qre")])
 
 [node name="Music" type="Node" parent="."]
 script = ExtResource("3_lgrp4")
 metadata/_custom_type_script = "uid://dc3lwgk3c6ohk"
+
+[node name="Noise" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_1fkai")
+volume_db = -32.0
+autoplay = true

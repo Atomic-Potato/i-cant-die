@@ -28,6 +28,7 @@ func _ready():
 	health.signal_damaged.connect(func(): 
 		animator.stop()
 		animator.play(ANIM_DAMAGED))
+	health.signal_time_depleted.connect(func(): Events.enemy.died.emit())
 
 func _process(delta):
 	if not is_alive: return

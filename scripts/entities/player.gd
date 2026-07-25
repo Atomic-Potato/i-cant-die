@@ -33,6 +33,7 @@ func _ready():
 		Events.player.damage_changed.emit(tails_manager.get_total_damage() * -1)
 	)
 	
+	health.signal_damaged.connect(func(): Events.player.taken_damage.emit())
 	health.signal_time_depleted.connect(_commit_unalive)
 	is_alive_changed.connect(func(): Events.player.is_alive_changed.emit(is_alive))
 	
@@ -79,6 +80,7 @@ func _process_rotation(delta: float)-> void:
 func _commit_unalive()-> void:
 	is_alive = false
 	hide()
+	Events.player.died.emit()
 
 func get_body_global_position()-> Vector2:
 	return move.character_body.global_position

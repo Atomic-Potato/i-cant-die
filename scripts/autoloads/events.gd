@@ -5,6 +5,7 @@ var player: PlayerEvents = PlayerEvents.new()
 var game: GameEvents = GameEvents.new()
 var game_info: GameInfoEvents = GameInfoEvents.new()
 var ui: UserInterfaceEvents = UserInterfaceEvents.new()
+var enemy: EnemyEvents = EnemyEvents.new()
 
 class GameEvents:
 	signal trigger_restart
@@ -19,6 +20,7 @@ class GameInfoEvents:
 	signal triggered_player_damage_upgrade
 	
 class PlayerEvents:
+	signal died
 	signal position_changed(position: Vector2)
 	signal rotation_changed(rotation: float)
 	signal velocity_changed(velocity: Vector2)
@@ -26,9 +28,13 @@ class PlayerEvents:
 	signal damage_changed(damage: float)
 	signal is_alive_changed(is_alive: bool)
 	signal damaged_entity(damage: float)
+	signal taken_damage
 	signal life_upgraded(total: int)
 	signal damage_upgraded(total: int)
 
 class UserInterfaceEvents:
 	signal button_player_upgrade_life_pressed
 	signal button_player_upgrade_damage_pressed
+
+class EnemyEvents:
+	signal died

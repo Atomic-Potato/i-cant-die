@@ -1,8 +1,13 @@
 class_name AudioManager extends Node
 
 # export your SFX files here
-@export_category('Sample category')
-@export var sample_sound: Sound
+@export_category('SFX')
+@export var sfx_player_attack: Sound
+@export var sfx_player_damaged: Sound
+@export var sfx_level_up: Sound
+@export var sfx_player_death: Sound
+@export var sfx_enemy_death: Sound
+@export var sfx_upgrade: Sound
 
 ## Returns a sound token to be passed for stop_sound if sound is loopable, otherwise null
 func play_sound(s: Sound, 
@@ -117,6 +122,15 @@ class SoundToken:
 
 func _ready():
 	# Connect your sounds to events here
+	Events.player.died.connect(func(): play_sound(sfx_player_death))
+	Events.player.damaged_entity.connect(func(d): play_sound(sfx_player_attack))
+	Events.player.taken_damage.connect(func(): play_sound(sfx_player_damaged))
+	Events.player.damage_upgraded.connect(func(t): play_sound(sfx_upgrade))
+	Events.player.life_upgraded.connect(func(t): play_sound(sfx_upgrade))
+	
+	Events.game_info.level_changed.connect(func(lvl:int, max): if lvl > 0: play_sound(sfx_level_up))
+	
+	Events.enemy.died.connect(func(): play_sound(sfx_enemy_death))
 	pass
 
 

@@ -6,4 +6,5 @@
 
 [node name="EnemySpawner" type="Node2D"]
 script = ExtResource("1_5exux")
+game_speed = 5000.0
 spawners = Array[ExtResource("2_6w6v6")]([ExtResource("3_srfk8")])
