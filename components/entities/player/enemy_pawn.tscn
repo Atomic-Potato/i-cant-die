@@ -98,10 +98,11 @@ _data = {
 &"damaged": SubResource("Animation_q2eht")
 }
 
-[node name="EnemyPawn" type="Node2D" node_paths=PackedStringArray("move", "sprite", "label_time", "animator", "tails_manager", "health")]
+[node name="EnemyPawn" type="Node2D" node_paths=PackedStringArray("move", "sprite", "collider", "label_time", "animator", "tails_manager", "health")]
 script = ExtResource("1_3a6d2")
 move = NodePath("CharacterBody2D/Components/Move")
 sprite = NodePath("CharacterBody2D/Sprite2D")
+collider = NodePath("CharacterBody2D/CollisionShape2D")
 label_time = NodePath("CharacterBody2D/Time")
 animator = NodePath("AnimationPlayer")
 tails_manager = NodePath("TailsManager")

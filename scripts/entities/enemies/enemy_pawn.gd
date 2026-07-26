@@ -8,6 +8,7 @@ const ANIM_DAMAGED: StringName = "damaged"
 
 @export_category("Components")
 @export var sprite: Sprite2D
+@export var collider: CollisionShape2D
 @export var label_time: Label
 @export var animator: AnimationPlayer
 @export var tails_manager: TailsManager
@@ -56,12 +57,14 @@ func _commit_unalive()-> void:
 	
 	is_alive = false
 	tails_manager.is_active = false
+	collider.disabled = true
 	hide()
 	_spawn_pool.append(self)
 
 func _on_revived()-> void:
 	if not is_alive: return
 	tails_manager.is_active = true
+	collider.disabled = false
 	await get_tree().create_timer(.5).timeout
 	show()
 

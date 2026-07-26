@@ -60,14 +60,14 @@ func instantiate_entity(parent: Node, ctxt: Context)-> void:
 		parent.add_child(entity)
 
 func _get_instantiated_entity()-> Entity:
-	print("In spawn pool: ", _spawn_pool.size())
+	#print("In spawn pool: ", _spawn_pool.size())
 	if not _spawn_pool.is_empty():
-		print("... from pool")
+		#print("... from pool")
 		var entity: Entity = _spawn_pool[0]
 		_spawn_pool.remove_at(0)
 		return entity
 	else:
-		print("+++ fresh")
+		#print("+++ fresh")
 		return entity_scene.instantiate()
 
 func start_spawning(parent: Node, scene_tree: SceneTree, ctxt: Context)-> void:

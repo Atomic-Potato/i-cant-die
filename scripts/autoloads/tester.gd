@@ -5,12 +5,14 @@ class_name Tester extends Node
 var ctxt: Context
 func initialize(context: Context = null):
 	self.ctxt = context
+	
+	if OS.has_feature("web"):
+		write('WARNING! Playing on browser can cause crashes!\nUse the windows version :)')
+	
 	if not (Engine.is_editor_hint() or OS.is_debug_build()): return
 	DirAccess.make_dir_absolute("user://Screenshots")
 	_debugging_label.text = ""
 	#write('Press H for list of hax')
-	if OS.has_feature("web"):
-		write('WARNING! Playing on browser can cause crashes!\nUse the windows version :)')
 	
 func _process(_delta):
 	

@@ -1,14 +1,19 @@
-[gd_scene load_steps=4 format=3 uid="uid://dyviulr1ch25r"]
+[gd_scene load_steps=5 format=3 uid="uid://dyviulr1ch25r"]
 
 [ext_resource type="PackedScene" uid="uid://dx7vjoqyfg3sy" path="res://components/entities/player/player.tscn" id="1_2mgkc"]
 [ext_resource type="PackedScene" uid="uid://3x1y7iq1ipgu" path="res://components/systems/enemy_spawner.tscn" id="2_tsgde"]
 [ext_resource type="Texture2D" uid="uid://cwgyb65dir5sc" path="res://graphics/tutorial.png" id="3_pmfem"]
+[ext_resource type="Texture2D" uid="uid://cmvbwtu2yog38" path="res://graphics/windows.png" id="4_w32yo"]
 
 [node name="world" type="Node2D"]
 
 [node name="Tutorial" type="Sprite2D" parent="."]
 position = Vector2(128, 128)
 texture = ExtResource("3_pmfem")
+
+[node name="Windows" type="Sprite2D" parent="."]
+position = Vector2(335, 6)
+texture = ExtResource("4_w32yo")
 
 [node name="Player" parent="." instance=ExtResource("1_2mgkc")]
 position = Vector2(128, 128)
