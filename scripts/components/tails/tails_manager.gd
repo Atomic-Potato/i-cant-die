@@ -76,11 +76,15 @@ func _process(delta):
 			tail = _get_available_tail()
 	
 
+func _find_all_markers(node: Node)-> void:
+	for n in node.get_children(true):
+		_find_all_markers(n)
+	if node is Marker2D:
+		_start_points.append(node)
+
 func _initialize_tails()-> void:
-	for marker in _start_points_parent.get_children():
-		if marker is Marker2D:
-			_start_points.append(marker)
-	
+	_find_all_markers(_start_points_parent)
+	_start_points.shuffle()
 	if not _start_points.is_empty(): _next_start_point += 1
 	else: push_error("No start point markers found!")
 	
