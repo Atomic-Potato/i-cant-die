@@ -11,6 +11,8 @@ var is_active: bool = true:
 	set(v):
 		is_active = v
 		_area_of_attack.monitoring = v
+		if not is_active: 
+			_relax_tails()
 
 signal damaged_entity(damage: float)
 
@@ -20,9 +22,10 @@ var _start_points: Array[Marker2D]
 var _tails: Array[Tail]
 
 var _attacked_entities: Array[Entity]
+## Used when has_signular_target = true
+var _attacked_entity: Entity
 
 var is_initialized: bool
-
 var ctxt: Context
 func initialize(context: Context = null):
 	if is_initialized: return
@@ -81,18 +84,19 @@ func _process(delta):
 				tail.target = _attacked_entities[randi_range(0, _attacked_entities.size()-1)]
 				tail = _get_available_tail()
 	else:
-		_relax_tails()
-		for body: Node2D in _area_of_attack.get_overlapping_bodies():
-			body = body.get_parent()
-			if body is Entity:
-				if body.is_alive:
-					# assign all tails
-					var tail: Tail = _get_available_tail()
-					while(tail):
-						tail.target = body
-						tail = _get_available_tail()
-					break
-
+		var bodies: Array[Node2D] = _area_of_attack.get_overlapping_bodies()
+		if not bodies.is_empty():
+			var body: Node2D = bodies[0].get_parent()
+			if body is Entity and body.is_alive:
+				# assign all tails
+				var tail: Tail = _get_available_tail()
+				while(tail):
+					tail.target = body
+					tail = _get_available_tail()
+			else:
+				_relax_tails()
+		else:
+			_relax_tails()
 func _find_all_markers(node: Node)-> void:
 	for n in node.get_children(true):
 		_find_all_markers(n)

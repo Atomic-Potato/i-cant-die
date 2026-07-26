@@ -37,7 +37,7 @@ func instantiate_entity(parent: Node, ctxt: Context)-> void:
 	# freeing any deleted entities from the array
 	var alive_entities: Array[Entity]
 	for i in range(spawned_entities.size()):
-		if is_instance_valid(spawned_entities[i]): 
+		if spawned_entities[i].is_alive: 
 			alive_entities.append(spawned_entities[i])
 	spawned_entities = alive_entities
 	

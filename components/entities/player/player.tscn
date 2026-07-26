@@ -133,6 +133,7 @@ health = NodePath("CharacterBody2D/Components/Health")
 motion_mode = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" node_paths=PackedStringArray("target_left_arm", "target_right_arm", "target_move_left", "target_move_right", "target_upper_body", "endpoint_left_arm", "endpoint_right_arm")]
+rotation = -1.5708
 script = ExtResource("2_1qpi0")
 target_left_arm = NodePath("IKTargets/TargetLeftArm")
 target_right_arm = NodePath("IKTargets/TargetRightArm")
