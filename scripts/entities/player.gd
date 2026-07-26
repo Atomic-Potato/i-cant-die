@@ -7,12 +7,17 @@ const ANIM_DAMAGED: StringName = "damaged"
 @export_category("Upgrades")
 @export var health_added_upgrade: float = 2.5
 @export var damage_frequency_reduction_upgrade: float = -.025
+## Each how many levels for the player to gain a new tail
+@export var tail_frequency_by_level: int = 2
 @export_category("Logic")
 @export var move: Move
 @export var tails_manager: TailsManager
 @export_category("Components")
 @export var sprite: Sprite2D
 @export var animator: AnimationPlayer
+
+## idk man, but i use to count up to tail_frequency_by_level before adding a tail
+var _current_tail_add_level: int = 0
 
 var health_upgrades: int = 0:
 	set(v):
@@ -39,7 +44,12 @@ func _ready():
 	
 	tails_manager.damaged_entity.connect(func(d): Events.player.damaged_entity.emit(d))
 	Events.game_info.level_changed.connect(func(lvl, max_xp): 
-		if lvl > 0: tails_manager.add_tail())
+		if lvl > 0:
+			_current_tail_add_level += 1
+			if _current_tail_add_level >= tail_frequency_by_level:
+				tails_manager.add_tail()
+				_current_tail_add_level = 0
+	)
 	
 	# upgrades
 	Events.game_info.triggered_player_life_upgrade.connect(_upgrade_life)

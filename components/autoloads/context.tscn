@@ -13,7 +13,7 @@ game_man = NodePath("GameManager")
 global_info = NodePath("GlobalInfo")
 audio_man = NodePath("AudioManager")
 funky = NodePath("Funky")
-tester = NodePath("CanvasLayer/Tester")
+tester = NodePath("Tester")
 
 [node name="GameManager" parent="." instance=ExtResource("3_wpx5h")]
 
@@ -24,6 +24,6 @@ xp_added_next_level = 15
 
 [node name="Funky" parent="." instance=ExtResource("4_e0v4m")]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="Tester" parent="." instance=ExtResource("5_jf0kq")]
 
-[node name="Tester" parent="CanvasLayer" instance=ExtResource("5_jf0kq")]
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
