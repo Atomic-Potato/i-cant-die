@@ -2,6 +2,9 @@ class_name Entity extends Node2D
 
 @export var health: Health
 
+## The reference to this is given by the spawner. Append self to this instead of freeing
+var _spawn_pool: Array[Entity]
+
 var ctxt: Context
 func initialize(context: Context = null):
 	self.ctxt = context

@@ -21,8 +21,12 @@ var _tails: Array[Tail]
 
 var _attacked_entities: Array[Entity]
 
+var is_initialized: bool
+
 var ctxt: Context
 func initialize(context: Context = null):
+	if is_initialized: return
+	is_initialized = true
 	self.ctxt = context
 	is_active = true
 	_area_of_attack.monitorable = false
@@ -77,6 +81,7 @@ func _process(delta):
 				tail.target = _attacked_entities[randi_range(0, _attacked_entities.size()-1)]
 				tail = _get_available_tail()
 	else:
+		_relax_tails()
 		for body: Node2D in _area_of_attack.get_overlapping_bodies():
 			body = body.get_parent()
 			if body is Entity:
@@ -120,6 +125,11 @@ func _get_available_tail()-> Tail:
 func _relax_tails_on_entity(entity: Entity)-> void:
 	for tail: Tail in _tails:
 		if tail.target == entity: tail.target = null
+	pass
+
+func _relax_tails()-> void:
+	for tail: Tail in _tails:
+		tail.target = null
 	pass
 
 func _get_closest_to_aoe(a, b) -> bool:

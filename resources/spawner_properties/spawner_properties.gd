@@ -19,6 +19,8 @@ var current_attack_frequency: float = attack_frequnecy_range.y:
 	set(v):
 		current_attack_frequency = clamp(v, attack_frequnecy_range.x, attack_frequnecy_range.y)
 
+## entities that die are added to this pool and used to be spawned again
+var _spawn_pool: Array[Entity]
 
 var spawned_entities: Array[Entity]
 var _spawning_token: Funky.CancellationToken
@@ -40,8 +42,10 @@ func instantiate_entity(parent: Node, ctxt: Context)-> void:
 	spawned_entities = alive_entities
 	
 	if spawned_entities.size() >= maximum_entities: return
-	var entity: Entity = entity_scene.instantiate()
+	var entity: Entity = _get_instantiated_entity()
 	entity.initialize(ctxt)
+	entity._spawn_pool = _spawn_pool
+	entity.is_alive = true
 	entity.health.max_time = current_health
 	entity.health.time = current_health
 	entity.set_attack_frequency(current_attack_frequency)
@@ -52,7 +56,19 @@ func instantiate_entity(parent: Node, ctxt: Context)-> void:
 		spawn_rotation + randf_range(-angle_range, angle_range))
 	entity.get_body_node().global_position = spawn_position + direction * distance_from_spawn_node
 	spawned_entities.append(entity)
-	parent.add_child(entity)
+	if entity.get_parent() == null:
+		parent.add_child(entity)
+
+func _get_instantiated_entity()-> Entity:
+	print("In spawn pool: ", _spawn_pool.size())
+	if not _spawn_pool.is_empty():
+		print("... from pool")
+		var entity: Entity = _spawn_pool[0]
+		_spawn_pool.remove_at(0)
+		return entity
+	else:
+		print("+++ fresh")
+		return entity_scene.instantiate()
 
 func start_spawning(parent: Node, scene_tree: SceneTree, ctxt: Context)-> void:
 	if _spawning_token: return
