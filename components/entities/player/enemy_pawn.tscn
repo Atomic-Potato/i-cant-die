@@ -141,7 +141,7 @@ shape = SubResource("CircleShape2D_gt47n")
 
 [node name="Move" type="Node" parent="CharacterBody2D/Components" node_paths=PackedStringArray("character_body")]
 script = ExtResource("3_gt47n")
-speed = 60.0
+speed = 70.0
 character_body = NodePath("../..")
 metadata/_custom_type_script = "uid://dw80ftrcbp75l"
 
