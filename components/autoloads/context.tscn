@@ -18,7 +18,7 @@ tester = NodePath("Tester")
 [node name="GameManager" parent="." instance=ExtResource("3_wpx5h")]
 
 [node name="GlobalInfo" parent="." instance=ExtResource("3_u0jrw")]
-xp_added_next_level = 15
+initial_level_xp = 10
 
 [node name="AudioManager" parent="." instance=ExtResource("2_jvllo")]
 

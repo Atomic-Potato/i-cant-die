@@ -23,6 +23,9 @@ var current_attack_frequency: float = attack_frequnecy_range.y:
 var spawned_entities: Array[Entity]
 var _spawning_token: Funky.CancellationToken
 
+## NOTE: this is a float so it can gradually increase with the system i have made
+var spawned_count: float = 1.0
+
 var spawn_position: Vector2
 var spawn_rotation: float
 ## the velocity of the spawn_position (e.g. player is the spawn position, this would their velocity)
@@ -58,17 +61,19 @@ func start_spawning(parent: Node, scene_tree: SceneTree, ctxt: Context)-> void:
 	spawn_loop(parent, scene_tree, ctxt)
 
 func spawn_loop(parent: Node, scene_tree: SceneTree, ctxt: Context)-> void:
-	while(not _spawning_token.is_canceled):
+	while(_spawning_token and not _spawning_token.is_canceled):
 		if not parent: 
 			push_warning("NO PARENT FOUND FOR THE SPANWER!!!")
 			return
-		instantiate_entity(parent, ctxt)
+		for i in range(int(spawned_count)):
+			instantiate_entity(parent, ctxt)
 		#var spawn_time: float = randf_range(current_spawn_time - .5, current_spawn_time + .5)
 		#spawn_time = clamp(spawn_time, 0, current_spawn_time + .5)
 		#print(current_spawn_time)
 		await scene_tree.create_timer(current_spawn_time).timeout
-	_spawning_token.queue_free()
-	_spawning_token = null
+	if _spawning_token:
+		_spawning_token.queue_free()
+		_spawning_token = null
 
 func stop_spawning()-> void:
 	_spawning_token.is_canceled = true

@@ -8,12 +8,21 @@ class_name EnemySpawner extends Node
 @export var health_speed_multiplier: float = 10
 ## lower -> faster attack_f decrease
 @export var attack_frequency_change_speed: float = 10
-@export var spawners: Array[SpawnerProperties]
+## lower -> faster health increase
+@export var spawned_count_multiplier: float = 1
+## Conatins the spawner properties resources
+@export var spawners_resources: Array[SpawnerProperties]
+
+var spawners: Array[SpawnerProperties]
 
 var ctxt: Context
 func initialize(context: Context = null):
 	self.ctxt = context
-	for spawner: SpawnerProperties in spawners:
+	
+	for spawner_res: SpawnerProperties in spawners_resources:
+		var spawner: SpawnerProperties = spawner_res.duplicate()
+		spawners.append(spawner)
+		
 		spawner.current_spawn_time = spawner.spawn_time_range.y
 		spawner.current_health = spawner.health_range.x
 		spawner.current_attack_frequency = spawner.attack_frequnecy_range.y
@@ -27,6 +36,7 @@ func _physics_process(delta):
 		spawner.current_spawn_time -= 1.0/game_speed * (1.0 / spawn_time_multiplier)
 		spawner.current_health += 1.0/game_speed * (1.0 / health_speed_multiplier)
 		spawner.current_attack_frequency -= (1.0/game_speed) * (1.0/attack_frequency_change_speed)
+		spawner.spawned_count += 1.0/game_speed * (1.0 / spawned_count_multiplier)
 		#print("Spawn: ", spawner.current_spawn_time,
 			#" | Health: ", spawner.current_health,
 			#" | attack_f: ", spawner.current_attack_frequency)
