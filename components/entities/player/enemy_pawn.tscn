@@ -170,6 +170,7 @@ _start_points_parent = NodePath("../CharacterBody2D/Sprite2D")
 _area_of_attack = NodePath("../CharacterBody2D/Sprite2D/AttackArea")
 health = NodePath("../CharacterBody2D/Components/Health")
 tail_scene = ExtResource("7_q2eht")
+has_signular_target = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

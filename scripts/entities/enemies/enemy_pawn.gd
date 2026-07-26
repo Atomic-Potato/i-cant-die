@@ -62,4 +62,7 @@ func set_attack_frequency(value: float)-> bool:
 	tails_manager.set_attack_frequency(value)
 	return true
 
+func _reset()-> void:
+	pass
+
 #

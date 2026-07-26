@@ -5,6 +5,7 @@ class_name TailsManager extends Node2D
 @export var _area_of_attack: Area2D
 @export var health: Health
 @export var tail_scene: PackedScene
+@export var has_signular_target: bool
 
 var is_active: bool = true:
 	set(v):
@@ -32,49 +33,60 @@ func _process(delta):
 		if not _attacked_entities.is_empty(): _clear_all_attacks()
 		return
 	
-	# Detecting entities
-	var detected_entities: Array[Entity]
-	for body: Node2D in _area_of_attack.get_overlapping_bodies():
-		body = body.get_parent()
-		if body is Entity:
-			if body.is_alive:
-				detected_entities.append(body)
-	
-	# Removing attacked entities that are not detected and not aive
-	var new_attacked: Array[Entity] = _attacked_entities.duplicate()
-	for attacked: Entity in _attacked_entities:
-		if not attacked.is_alive: 
-			new_attacked.remove_at(new_attacked.find(attacked))
-			continue
-		if detected_entities.find(attacked) == -1:
-			new_attacked.remove_at(new_attacked.find(attacked))
-			_relax_tails_on_entity(attacked)
-	_attacked_entities = new_attacked
-	
-	
-	# remove attacked entities from the detected entities
-	for attacked: Entity in _attacked_entities: 
-		detected_entities.remove_at(detected_entities.find(attacked))
-	
-	# attack the newly detected entities
-	if not detected_entities.is_empty():
-		var tail: Tail = _get_available_tail()
-		if tail:
-			detected_entities.sort_custom(_get_closest_to_aoe)
-		while(tail and not detected_entities.is_empty()):
-			tail.target = detected_entities[0]
-			_attacked_entities.append(detected_entities[0])
-			detected_entities.remove_at(0)
-			tail = _get_available_tail()
-	
-	#print("attacked_entities: ", str(_attacked_entities.size()))
-	# if there is any tail that remains, assign them randomly
-	if not _attacked_entities.is_empty():
-		var tail: Tail = _get_available_tail()
-		while(tail):
-			tail.target = _attacked_entities[randi_range(0, _attacked_entities.size()-1)]
-			tail = _get_available_tail()
-	
+	if not has_signular_target:
+		# Detecting entities
+		var detected_entities: Array[Entity]
+		for body: Node2D in _area_of_attack.get_overlapping_bodies():
+			body = body.get_parent()
+			if body is Entity:
+				if body.is_alive:
+					detected_entities.append(body)
+		
+		# Removing attacked entities that are not detected and not aive
+		var new_attacked: Array[Entity] = _attacked_entities.duplicate()
+		for attacked: Entity in _attacked_entities:
+			if not attacked.is_alive: 
+				new_attacked.remove_at(new_attacked.find(attacked))
+				continue
+			if detected_entities.find(attacked) == -1:
+				new_attacked.remove_at(new_attacked.find(attacked))
+				_relax_tails_on_entity(attacked)
+		_attacked_entities = new_attacked
+		
+		
+		# remove attacked entities from the detected entities
+		for attacked: Entity in _attacked_entities: 
+			detected_entities.remove_at(detected_entities.find(attacked))
+		
+		# attack the newly detected entities
+		if not detected_entities.is_empty():
+			var tail: Tail = _get_available_tail()
+			if tail:
+				detected_entities.sort_custom(_get_closest_to_aoe)
+			while(tail and not detected_entities.is_empty()):
+				tail.target = detected_entities[0]
+				_attacked_entities.append(detected_entities[0])
+				detected_entities.remove_at(0)
+				tail = _get_available_tail()
+		
+		#print("attacked_entities: ", str(_attacked_entities.size()))
+		# if there is any tail that remains, assign them randomly
+		if not _attacked_entities.is_empty():
+			var tail: Tail = _get_available_tail()
+			while(tail):
+				tail.target = _attacked_entities[randi_range(0, _attacked_entities.size()-1)]
+				tail = _get_available_tail()
+	else:
+		for body: Node2D in _area_of_attack.get_overlapping_bodies():
+			body = body.get_parent()
+			if body is Entity:
+				if body.is_alive:
+					# assign all tails
+					var tail: Tail = _get_available_tail()
+					while(tail):
+						tail.target = body
+						tail = _get_available_tail()
+					break
 
 func _find_all_markers(node: Node)-> void:
 	for n in node.get_children(true):
