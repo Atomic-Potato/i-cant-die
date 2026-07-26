@@ -22,7 +22,7 @@ func initialize(context: Context = null):
 		Events.player.velocity_changed.connect(func(v: Vector2): spawner.spawn_position_velocity = v)
 		spawner.start_spawning(self, get_tree(), ctxt)
 
-func _process(delta):
+func _physics_process(delta):
 	for spawner: SpawnerProperties in spawners:
 		spawner.current_spawn_time -= 1.0/game_speed * (1.0 / spawn_time_multiplier)
 		spawner.current_health += 1.0/game_speed * (1.0 / health_speed_multiplier)

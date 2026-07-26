@@ -9,9 +9,11 @@ func initialize(context: Context = null):
 	DirAccess.make_dir_absolute("user://Screenshots")
 	_debugging_label.text = ""
 	#write('Press H for list of hax')
-	
+	if OS.has_feature("web"):
+		write('WARNING! Playing on browser can cause crashes!\nUse the windows version :)')
 	
 func _process(_delta):
+	
 	if not (Engine.is_editor_hint() or OS.is_debug_build()): return
 	if Input.is_action_just_pressed("dev_screenshot"): 
 		write('Capture: ' + screenshot())
@@ -54,7 +56,7 @@ func _write_helper(txt: String, token: Funky.CancellationToken)-> void:
 	_debugging_label.show()
 	_debugging_label.text = txt
 	_debugging_label.modulate.a = 1
-	await get_tree().create_timer(3).timeout
+	await get_tree().create_timer(5).timeout
 	if token.is_canceled: return
 	while _debugging_label.modulate.a > 0:
 		if token.is_canceled: 
