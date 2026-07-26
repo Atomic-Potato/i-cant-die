@@ -415,8 +415,8 @@ metadata/_custom_type_script = "uid://dw80ftrcbp75l"
 [node name="Health" type="Node" parent="CharacterBody2D/Components"]
 script = ExtResource("4_k87f5")
 my_name = "player"
-max_time = 10000.0
-time = 100000.0
+max_time = 9.9
+time = 9.9
 metadata/_custom_type_script = "uid://bbneqxo5ptna7"
 
 [node name="TailsManager" type="Node2D" parent="." node_paths=PackedStringArray("_start_points_parent", "_area_of_attack", "health")]

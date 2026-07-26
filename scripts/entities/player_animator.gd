@@ -54,6 +54,7 @@ func _animate():
 				_state_left = State.PULLING
 				_left_global_node.global_position = endpoint_left_arm.global_position
 				target_move_left.direction = Vector2.ZERO
+				Events.player.footstepped.emit()
 			else:
 				target_move_left.direction = target_left_arm.global_position.direction_to(endpoint_left_arm.global_position)
 		
@@ -68,6 +69,7 @@ func _animate():
 				_state_right = State.PULLING
 				_right_global_node.global_position = endpoint_right_arm.global_position
 				target_move_right.direction = Vector2.ZERO
+				Events.player.footstepped.emit()
 			else:
 				target_move_right.direction = target_right_arm.global_position.direction_to(endpoint_right_arm.global_position)
 		

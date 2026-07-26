@@ -15,7 +15,7 @@ func initialize(context: Context = null):
 		Events.player.position_changed.connect(func(p: Vector2): spawner.spawn_position = p)
 		Events.player.rotation_changed.connect(func(a: float): spawner.spawn_rotation = a)
 		Events.player.velocity_changed.connect(func(v: Vector2): spawner.spawn_position_velocity = v)
-		#spawner.start_spawning(self, get_tree(), ctxt)
+		spawner.start_spawning(self, get_tree(), ctxt)
 
 func _process(delta):
 	for spawner: SpawnerProperties in spawners:

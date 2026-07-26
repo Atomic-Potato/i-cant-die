@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://caq8pqui1q838"]
+[gd_scene load_steps=12 format=3 uid="uid://caq8pqui1q838"]
 
 [ext_resource type="Script" uid="uid://c2dqbhhtjjedi" path="res://scripts/autoloads/audio_manager.gd" id="1_t5c0x"]
 [ext_resource type="Script" uid="uid://c0nml1p0266xg" path="res://scripts/systems/audio/sound.gd" id="2_63cro"]
@@ -9,9 +9,10 @@
 [ext_resource type="AudioStream" uid="uid://dbbn5l73kue72" path="res://audio/SFX/quick_static_noise.wav" id="6_sv6mf"]
 [ext_resource type="AudioStream" uid="uid://lf2qym6w4wx3" path="res://audio/SFX/spell_cast.wav" id="6_va5yv"]
 [ext_resource type="AudioStream" uid="uid://dtlua0f0hvhms" path="res://audio/SFX/levelup.wav" id="8_27qre"]
+[ext_resource type="AudioStream" uid="uid://dlqt6cix7p28e" path="res://audio/SFX/grab.wav" id="9_cw6j2"]
 [ext_resource type="AudioStream" uid="uid://d1foo4drqiw3s" path="res://audio/whitenoise.wav" id="10_1fkai"]
 
-[node name="AudioManager" type="Node2D" node_paths=PackedStringArray("sfx_player_attack", "sfx_player_damaged", "sfx_level_up", "sfx_player_death", "sfx_enemy_death", "sfx_upgrade")]
+[node name="AudioManager" type="Node2D" node_paths=PackedStringArray("sfx_player_attack", "sfx_player_damaged", "sfx_level_up", "sfx_player_death", "sfx_enemy_death", "sfx_upgrade", "sfx_footsep")]
 script = ExtResource("1_t5c0x")
 sfx_player_attack = NodePath("SFX/PlayerAttack")
 sfx_player_damaged = NodePath("SFX/PlayerDamaged")
@@ -19,6 +20,7 @@ sfx_level_up = NodePath("SFX/LevelUp")
 sfx_player_death = NodePath("SFX/PlayerDeath")
 sfx_enemy_death = NodePath("SFX/EnemyDeath")
 sfx_upgrade = NodePath("SFX/Upgrade")
+sfx_footsep = NodePath("SFX/Footstep")
 
 [node name="AudioListener2D" type="AudioListener2D" parent="."]
 current = true
@@ -58,6 +60,13 @@ script = ExtResource("2_63cro")
 volume_db = 4.0
 random_volume_offset_db = 2.0
 streams = Array[AudioStream]([ExtResource("8_27qre")])
+
+[node name="Footstep" type="Node" parent="SFX"]
+script = ExtResource("2_63cro")
+volume_db = -3.0
+random_pitch = 1.221
+random_volume_offset_db = 3.233
+streams = Array[AudioStream]([ExtResource("9_cw6j2")])
 
 [node name="Music" type="Node" parent="."]
 script = ExtResource("3_lgrp4")

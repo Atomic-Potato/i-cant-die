@@ -31,6 +31,7 @@ class PlayerEvents:
 	signal taken_damage
 	signal life_upgraded(total: int)
 	signal damage_upgraded(total: int)
+	signal footstepped
 
 class UserInterfaceEvents:
 	signal button_player_upgrade_life_pressed

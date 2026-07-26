@@ -8,6 +8,7 @@ class_name AudioManager extends Node
 @export var sfx_player_death: Sound
 @export var sfx_enemy_death: Sound
 @export var sfx_upgrade: Sound
+@export var sfx_footsep: Sound
 
 ## Returns a sound token to be passed for stop_sound if sound is loopable, otherwise null
 func play_sound(s: Sound, 
@@ -131,6 +132,8 @@ func _ready():
 	Events.game_info.level_changed.connect(func(lvl:int, max): if lvl > 0: play_sound(sfx_level_up))
 	
 	Events.enemy.died.connect(func(): play_sound(sfx_enemy_death))
+	
+	Events.player.footstepped.connect(func(): play_sound(sfx_footsep))
 	pass
 
 
