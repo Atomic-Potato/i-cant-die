@@ -22,6 +22,8 @@ enum State{
 	REACHING, PULLING
 }
 
+var player_velocity: Vector2
+
 func _ready():
 	_left_global_node.scale = Vector2(.1, .1)
 	_right_global_node.scale = Vector2(.1, .1)
@@ -32,10 +34,15 @@ func _ready():
 	get_tree().root.add_child.call_deferred(_test)
 	get_tree().root.add_child.call_deferred(_left_global_node)
 	get_tree().root.add_child.call_deferred(_right_global_node)
+	Events.player.velocity_changed.connect(func(v: Vector2): player_velocity = v)
 	_animate()
 
 func _animate():
 	while true:
+		#if player_velocity == Vector2.ZERO: 
+			#await get_tree().process_frame
+			#continue
+		
 		if _state_left == State.PULLING:
 			if target_left_arm.position.distance_squared_to(endpoint_left_arm.position) \
 				> pow(max_arm_distance_from_end_point, 2):

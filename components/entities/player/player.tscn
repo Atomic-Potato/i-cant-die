@@ -122,6 +122,7 @@ _data = {
 
 [node name="Player" type="Node2D" node_paths=PackedStringArray("move", "tails_manager", "sprite", "animator", "health")]
 script = ExtResource("1_omgnn")
+rotation_speed = 2.5
 move = NodePath("CharacterBody2D/Components/Move")
 tails_manager = NodePath("TailsManager")
 sprite = NodePath("CharacterBody2D/Sprite2D")
@@ -370,7 +371,7 @@ node = NodePath("..")
 metadata/_custom_type_script = "uid://bm4i3j731csre"
 
 [node name="TargetRightArm" type="Marker2D" parent="CharacterBody2D/Sprite2D/IKTargets"]
-position = Vector2(0, 45)
+position = Vector2(36, 16)
 
 [node name="MoveNodeRight" type="Node" parent="CharacterBody2D/Sprite2D/IKTargets/TargetRightArm" node_paths=PackedStringArray("node")]
 script = ExtResource("3_8adti")

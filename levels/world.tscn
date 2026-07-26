@@ -6,11 +6,11 @@
 
 [node name="world" type="Node2D"]
 
+[node name="Tutorial" type="Sprite2D" parent="."]
+position = Vector2(128, 128)
+texture = ExtResource("3_pmfem")
+
 [node name="Player" parent="." instance=ExtResource("1_2mgkc")]
 position = Vector2(128, 128)
 
 [node name="EnemySpawner" parent="." instance=ExtResource("2_tsgde")]
-
-[node name="Tutorial" type="Sprite2D" parent="."]
-position = Vector2(128, 128)
-texture = ExtResource("3_pmfem")

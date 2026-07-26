@@ -72,8 +72,11 @@ func _process_position()-> void:
 	Events.player.position_changed.emit(get_body_global_position())
 
 func _process_rotation(delta: float)-> void:
-	sprite.rotation = ctxt.funky.lerp_angle(
-		sprite.rotation, sprite.global_position, sprite.global_position + move.direction, rotation_speed, delta)
+	if move.direction != Vector2.ZERO:
+		sprite.rotation = ctxt.funky.lerp_angle(
+			sprite.rotation, sprite.global_position, sprite.global_position + move.direction, rotation_speed, delta)
+		#sprite.rotation = ctxt.funky.shortest_distance_angle_lerp(
+			#sprite.global_transform.x, move.direction, delta).angle()
 	Events.player.rotation_changed.emit(sprite.global_rotation)
 		
 
