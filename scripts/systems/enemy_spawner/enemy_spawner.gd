@@ -2,6 +2,11 @@ class_name EnemySpawner extends Node
 
 ## the greater the value, the slower the game gets harder
 @export var game_speed: float = 1000
+## lower -> faster spawn time decrease
+@export var spawn_time_multiplier: float = 10
+## lower -> faster health increase
+@export var health_speed_multiplier: float = 10
+## lower -> faster attack_f decrease
 @export var attack_frequency_change_speed: float = 10
 @export var spawners: Array[SpawnerProperties]
 
@@ -19,6 +24,9 @@ func initialize(context: Context = null):
 
 func _process(delta):
 	for spawner: SpawnerProperties in spawners:
-		spawner.current_spawn_time -= 1.0/game_speed
-		spawner.current_health += 1.0/game_speed
+		spawner.current_spawn_time -= 1.0/game_speed * (1.0 / spawn_time_multiplier)
+		spawner.current_health += 1.0/game_speed * (1.0 / health_speed_multiplier)
 		spawner.current_attack_frequency -= (1.0/game_speed) * (1.0/attack_frequency_change_speed)
+		#print("Spawn: ", spawner.current_spawn_time,
+			#" | Health: ", spawner.current_health,
+			#" | attack_f: ", spawner.current_attack_frequency)
